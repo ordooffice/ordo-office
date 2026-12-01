@@ -1,0 +1,23 @@
+name: 1-snapshot-tahlil
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/tahlil.yml']
+jobs:
+  tahlil:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Snapshot yuklash va tahlil
+        run: |
+          URL=https://www.collaboraoffice.com/downloads/Collabora-Office-Windows-Snapshot/
+          F=$(curl -s $URL | grep -o 'CollaboraOffice-Winx64-[0-9.]*-[0-9]*\.zip' | sort -V | tail -1)
+          echo "FILE=$F"
+          curl -sSL -o s.zip "$URL$F"
+          ls -la s.zip
+          unzip -q s.zip -d s
+          echo "== top =="; find s -maxdepth 3 | head -80
+          echo "== exe =="; find s -iname '*.exe' | head -40
+          echo "== browser =="; find s -type d -iname 'browser' ; find s -iname 'cool.html' -o -iname 'bundle.js' -o -iname 'branding*' | head -40
+          echo "== versiya =="; find s -iname '*version*' | head -20; grep -rIoh 'coolwsd_version[^,;]*' s | head -5; grep -rIoh '\"hash\"[^,]*' s --include=*.js | head -5
+          echo "== hajm =="; du -sh s; du -sh s/*/* 2>/dev/null | sort -h | tail -25
+          echo "== til fayllari =="; find s -ipath '*l10n*' | head -20; find s -iname '*uz*.json' | head -20
