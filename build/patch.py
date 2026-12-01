@@ -120,4 +120,17 @@ p = os.path.join(C, 'branding.js'); t = rd(p)
 t = re.sub(r"var brandProductURL = [^;]*;", "var brandProductURL = 'https://github.com/ordooffice/ordo-office';", t)
 t = re.sub(r"var brandWebsiteURL = [^;]*;", "var brandWebsiteURL = '';", t)
 wr(p, t); print('havolalar')
+
+# 12) o'zbek tili (lotin): build/uz.json -> cool/ordo-uz.js
+import json
+UZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uz.json'), encoding='utf-8'))
+UZ['\u0000plural-forms'] = 'nplurals=1; plural=0;'
+js = ("/* OrdoOffice: o'zbek tili (lotin) */\n(function(){var UZ=" + json.dumps(UZ, ensure_ascii=False, separators=(',', ':')) +
+      ";var cur=Object.assign({},UZ);try{Object.defineProperty(window,'LOCALIZATIONS',{configurable:true,"
+      "get:function(){return cur;},set:function(v){cur=Object.assign({},v||{},UZ);}});}catch(e){window.LOCALIZATIONS=cur;}"
+      "window.ORDO_UZ=UZ;})();\n")
+wr(os.path.join(C, 'ordo-uz.js'), js)
+p = os.path.join(C, 'cool.html'); t = rd(p); tag = '<script src="branding.js"></script>'
+if 'ordo-uz.js' not in t: t = t.replace(tag, '<script src="ordo-uz.js"></script>\n' + tag, 1)
+wr(p, t); print('ozbek tili:', len(UZ), 'satr')
 print('tayyor')
