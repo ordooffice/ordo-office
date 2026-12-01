@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "1.5"
+  #define APPVER "1.6"
 #endif
 
 [Setup]
@@ -42,6 +42,7 @@ Name: "assoc"; Description: "{cm:Associate}"; GroupDescription: "{cm:Extra}"
 [Files]
 Source: "..\OrdoOffice\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\dotnet-desktop.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: NeedsDotNet
+Source: "hisobchi.bmp"; Flags: dontcopy
 
 [Icons]
 Name: "{autoprograms}\OrdoOffice"; Filename: "{app}\program\OrdoOffice.exe"; WorkingDir: "{app}\program"
@@ -119,36 +120,39 @@ begin
 end;
 
 procedure InitializeWizard;
-var B: TBevel; L1, L2, L3, L4: TNewStaticText; X, Y: Integer;
+var B: TBevel; Img: TBitmapImage; L1, L3, L4: TNewStaticText; X, Y, TX: Integer;
 begin
   X := WizardForm.FinishedLabel.Left;
-  Y := WizardForm.FinishedPage.Height - ScaleY(66);
+  Y := WizardForm.FinishedPage.Height - ScaleY(70);
   B := TBevel.Create(WizardForm);
   B.Parent := WizardForm.FinishedPage;
   B.Shape := bsFrame;
-  B.SetBounds(X, Y, WizardForm.FinishedLabel.Width, ScaleY(56));
+  B.SetBounds(X, Y, WizardForm.FinishedLabel.Width, ScaleY(60));
+  ExtractTemporaryFile('hisobchi.bmp');
+  Img := TBitmapImage.Create(WizardForm);
+  Img.Parent := WizardForm.FinishedPage;
+  Img.Bitmap.LoadFromFile(ExpandConstant('{tmp}\hisobchi.bmp'));
+  Img.Stretch := True;
+  Img.SetBounds(X + ScaleX(10), Y + ScaleY(9), ScaleX(92), ScaleY(42));
+  Img.Cursor := crHand;
+  Img.OnClick := @HamkorClick;
+  TX := X + ScaleX(114);
   L1 := TNewStaticText.Create(WizardForm);
   L1.Parent := WizardForm.FinishedPage;
   L1.Caption := CustomMessage('HamkorLabel');
   L1.Font.Size := 7;
   L1.Font.Color := clGray;
-  L1.Left := X + ScaleX(8); L1.Top := Y + ScaleY(5);
-  L2 := TNewStaticText.Create(WizardForm);
-  L2.Parent := WizardForm.FinishedPage;
-  L2.Caption := 'THE HISOBCHI';
-  L2.Font.Style := [fsBold];
-  L2.Font.Color := $2E6B5F;
-  L2.Left := X + ScaleX(8); L2.Top := Y + ScaleY(19);
+  L1.Left := TX; L1.Top := Y + ScaleY(7);
   L3 := TNewStaticText.Create(WizardForm);
   L3.Parent := WizardForm.FinishedPage;
   L3.Caption := CustomMessage('HamkorText');
-  L3.Left := L2.Left + L2.Width + ScaleX(4); L3.Top := L2.Top;
+  L3.Left := TX; L3.Top := Y + ScaleY(21);
   L4 := TNewStaticText.Create(WizardForm);
   L4.Parent := WizardForm.FinishedPage;
   L4.Caption := 'thehisobchi.uz';
   L4.Font.Style := [fsUnderline];
-  L4.Font.Color := $2E6B5F;
+  L4.Font.Color := $306A69;
   L4.Cursor := crHand;
   L4.OnClick := @HamkorClick;
-  L4.Left := X + ScaleX(8); L4.Top := Y + ScaleY(36);
+  L4.Left := TX; L4.Top := Y + ScaleY(38);
 end;
