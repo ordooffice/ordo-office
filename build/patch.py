@@ -94,6 +94,7 @@ sub(os.path.join(C, 'bundle.js'), [
  ('shouldWelcomeWithSlideshow:function(){if(!r.mode.isCODesktop())return!1;', 'shouldWelcomeWithSlideshow:function(){return!1;if(!r.mode.isCODesktop())return!1;'),
  (',this.getBlankTemplate("impress"),this.getBlankTemplate("draw")]', ']'),
  ('getNewViewBlankTemplates(){return["writer","calc","i\\\nmpress","draw"]', 'getNewViewBlankTemplates(){return["writer","calc"]'),
+ ('r.coolParams.get("startreadonly")==="true"', '!1'),  # mavjud fayllar (docx, xlsx...) darhol tahrirlash rejimida ochilsin
 ])
 
 # 9) Ordo ranglari va yashiriladigan qismlar
