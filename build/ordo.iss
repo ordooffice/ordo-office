@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "1.0"
+  #define APPVER "1.1"
 #endif
 
 [Setup]
@@ -99,4 +99,13 @@ begin
     Result := False;
     FindClose(FR);
   end;
+end;
+
+// Chiqish tasdig'i: Windows'ning Da/Net tugmalari o'rniga o'zbekcha tugmalar
+procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
+begin
+  Confirm := False;
+  Cancel := TaskDialogMsgBox(CustomMessage('ExitAsk'),
+    CustomMessage('ExitText1') + #13#10#13#10 + CustomMessage('ExitText2'),
+    mbConfirmation, MB_YESNO, [CustomMessage('ExitYes'), CustomMessage('ExitNo')], 0) = IDYES;
 end;
