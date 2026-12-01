@@ -1,0 +1,4 @@
+-rwxrwxr-x 1 runner runner  109568 Nov 30 01:37 s/program/COConvert.exe
+-rwxrwxr-x 1 runner runner 7370752 Nov 30 01:36 s/program/Collabora Office Preview.exe
+-rwxrwxr-x 1 runner runner  151552 Nov 30 01:36 s/program/PrintPDFAndDelete.exe
+-rwxrwxr-x 1 runner runner  257536 Nov 30 00:39 s/program/python.exe

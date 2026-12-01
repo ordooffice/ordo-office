@@ -1,0 +1,148 @@
+== Collabora soni bundle.js ==
+469
+== Collabora iboralari ==
+      6 "Unlinking citations will prevent Collabora Online from updating citations and bibl
+      5 tes</a> and learn all about: The latest Collabora Online Development Edition, ai\
+      5 "Your Collabora Online server needs updating. Version {
+      4 tes</a> and learn all about: The latest Collabora Online Development Edition, aimed at ho
+      2 tes</a> and learn all about: The latest Collabora\
+      2 ns will prevent Collabora Online from updating citations and bibl
+      2 ll prevent Collabora Online from updating citations and bibl
+      2 es</a> and learn all about: The latest Collabora Online Development Edition, aimed at ho
+      1 阻止 Collabora Online 更新本文档中的引用和参考书目。","Unlinking the 
+      1 將阻止 Collabora Online 更新此文件中的引用與參考文獻。",Unlock:"解鎖","Un
+      1 クの引用","Unlinking citations will prevent Collabora Online from u\
+      1 または編集ができます。","Collaborative editing":"共同編集","Column break (in m
+      1 ể trả lời, di chuyển và xóa nhận xét.',"Collaborative editing":"Cộng tác chỉnh sử\
+      1 ີກການເຊື່ອມໂຍງການອ້າງອີງຈະປ້ອງກັນບໍ່ໃຫ້ Collabora Online ອັບເດດການອ້າງອີງ ແລະ ບັ\
+      1 ະ ໃນ UI. ","Your Collabora Online server needs updating. Version {
+      1 ອຕອບ, ຍ້າຍ ແລະ ລຶບຄຳເຫັນ.',"Collaborative editing":"ການແກ້ໄຂ\
+      1 ການອອກລຸ້ນ</a> ແລະ ຮຽນຮູ້ທັງໝົດກ່ຽວກັບ: Collabora O\
+      1 يحتاج خادم كالابورا اونلاين Collabora Online الخاص بك إلى التحديث. الإصدار {0
+      1 قونة للإجابة، و نقل، و حذف الملاحظات.',"Collaborative editing":"ال\
+      1 بكم في Collabora Online","Collapse Tabs":"طي علامات التب
+      1 اجهة المستخدم. ","Your Collabora Online server needs updating. Version {
+      1 إلى منع Collabora Online من تحديث الاستشهادات والمراجع في
+      1 מש. ","Your Collabora Online server needs updating. Version {
+      1 יתוח של Collabora Online","Collabora Online Welcome":"ברוך בואך אל Collabora
+      1 ւք կանջատվեք այս ամպային հաշվից։","Your Collabora Online ser\
+      1 րել բովանդակությունը...","Collabora Online Development Edition":"Collabora 
+      1 նջատումը կխանգարի Collabora Online-ին թարմացնել այս փաստաթղթի հղում
+      1 ղարկման նշումները</a> և իմացեք ամեն ինչ Collabora-ի առցանց մշակման վերջին տարբերակ\
+      1 ալուստ Collabora Online","Welcome to Presentation":"Բարի
+      1 Құрамасын та~зарту...","Collabora Online Development Edition":"Collabora 
+      1 ть в Collabora Online","Welcome to Presentation":"Добр
+      1 так і в інтерфейсі користувача. ","Your Collabora Online \
+      1 ремістити та видалити коментарі.',"Collaborative editing":"Спільне редаг\
+      1 нтерфейсінде де қосуыңыз қажет. ","Your Collabora Online server needs u\
+      1 лище.","Your Collabora Online server needs updating. Version {
+      1 леушілер нұсқасы","Collabora Online Welcome":"Collabora Online-ға қо
+      1 ταία έκδοση Collabora Online Development Edition, που απευθύν
+      1 ατε στο Collabora Online","Collaborative editing":"Συνεργατική επεξεργασία",
+      1 αραπομπών θα εμποδίσει το Collabora Online να ενημερώσει τις αναφορές και τ
+      1 ším vydání aplikace Collabora Online Development Edition, určené domá
+      1 úster","Cl~ear Contents...":"~Vaciar…","Collabora Online Deve\
+      1 és kis munkacsoportok számára készített Collabora Online Devel\
+      1 ções","Unlinking citations will prevent Collabora Online from updating c\
+      1 ções","Unlinking citations will prevent Collabora Online f\
+      1 çka mbi: Edicionin më të ri Zhvillim të Collabora Online, i menduar pë\
+      1 ások","Unlinking citations will prevent Collabora Online from updating\
+      1 ~obsah...","Collabora Online Development Edition":"Collabora 
+      1 ~ear Contents...":"ام~سح المحتويات...","Collabora Online Development E\
+      1 ~ear Contents...":"Ви~далити вміст...","Collabora Online Development Edition":"Colla\
+      1 ~ear Contents...":"~Tartalom törlése…","Collabora Online Deve\
+      1 ~ear Contents...":"~Limpar contido...","Collabora Online Development Edition":"Coll\
+      1 ~ear Contents...":"~Eyða innihaldi...","Collabora Online Development Edition":"þróunarútg
+      1 ~ear Contents...":"Gl~an an tÁbhar...","Collabora Online Development Edition":"Eagrán For
+      1 ~ear Contents...":"C~lirio Cynnwys...","Collabora Online Development Edition":"Fersiwn Da
+      1 } is available.":"Ní mór do fhreastalaí Collabora A\
+      1 zvejte vse o najnovejši razvojni izdaji Collabora Online Development Edition, namenjeni d
+      1 zde etkinleştirmeniz gerekiyor. ","Your Collabora Online server needs updating\
+      1 will prevent Collabora Online from updating citations and bibl
+      1 w Collabora Online","Welcome to Presentation":"Wita
+      1 välkommen","Welcome to Collabora Online":"Välkommen till Collabora Onlin
+      1 vailable.":"Serverul dvs. Collabora Online necesită actualizare. Versiunea 
+      1 uteko, mugitu eta ezabatzeko.',"Collaborative editing":"Elkarlaneko edizioa","Col
+      1 ur Collabora Online server needs updating. Version {
+      1 updating. Version {0} is available.":"您的Collabora Online版本需要更新。{0}版本可用。",
+      1 ument.":"Délier les citations empêchera Collabora Online de mettre à jour les citations e
+      1 twoorden, verplaatsen en verwijderen.',"Collaborative editing":"Gezamenlijk bewerken","Co
+      1 tuyến Collabora mới nhất, dành cho người dùng gia đình 
+      1 trežnik Collabora Online potrebuje posodobitev. Na voljo 
+      1 title:r.ThisIsAMobileApp?_("Welcome to Collabora Office"):_("Welcome to Collabora Online
+      1 tes</a> and learn all about: The latest Collabora \
+      1 tes</a> and learn all about: The latest Collabora Online\
+      1 tes</a> and learn all about: The latest Collabora Online Development Edition,\
+      1 tes</a> and learn all about: The latest Collabora Online Development Edition, aimed \
+      1 tes</a> and learn all about: The latest Collabora Online Development Edition, aime\
+      1 tes</a> and learn all about: The latest Collabora Online Development Edit\
+      1 tes</a> and learn all about: The latest Collabora Online Developmen\
+      1 tes</a> and learn all about: The latest Collabora Online Develop\
+      1 tes</a> and learn all about: The latest Collabora Online Develo\
+      1 tes</a> and learn all about: The latest Collabora Onli\
+      1 taty","Unlinking citations will prevent Collabora Online from updating \
+== readonly/edit ==
+return i<e.y&&i>=0}else return!1},app.isReadOnly=function(){return app.file.readOnly},app.isViewModeExtensio
+app.setPermission=function(i){app.file.permission=i,i==="edit"?(app.file.readOnly=!1,app.file.editComment=
+tangle.pHeight})},this.actionsMap.save=function(e){!app.map.isReadOnlyMode()&&
+this.actionsMap.switchtoedit=function(){app.isReadOnly()||app.map.uiManager.permissionViewMode?.handleModeSelectio
+isReadOnly()&&app.map.isReadOnlyMode()&&$("#mobile-edit-button").hide(),r.L.DomUtil.get("sea
+ocus(),app.map.isEditMode()&&$("#toolbar-down").show(),!app.isReadOnly()&&app.map.isReadOnlyMode()&&
+tParent!==null):[]},u={name:"formulaBar",available:()=>!app.isReadOnly()&&t(document.getElementById(
+!1,t._modifyPasswordProvided=!1,t.options.docParams.permission=app.getPermission(),this.socket&&this.
+!this._externalLinksDisabled||this._map.isReadOnlyMode()||(this._externalLinksShown=!0,this._map.uiManager.
+p.setKey(t)}_onPermMsg(e){const t=e.substring(5).trim();app.isReadOnly()||
+n(t),this.applyFilePermission(),app.file.disableSidebar=app.isReadOnly()}applyFilePermission(){
+const t=JSON.parse(e.substring(9).trim());!app.isReadOnly()&&t.readOnly&&app.setPermission("readonly"),
+Technical details: `+t.errorDetail),this._map.isReadOnlyMode()||this._showDocumentConflictPopUp(t.errorDetail),
+n this._doCopyCut(i,"Copy")},paste:function(i){if(this._map.isReadOnlyMode())return;r.app.console.
+this.sectionProperties.data.trackchange&&!this.map.isReadOnlyMode()&&!app.map.wopi.HideChangeTrackingControls&&
+map.isReadOnlyMode()}canModerate(){return this.isAuthor()||app.isCommentEd
+}setShowSection(e){e!==null&&(this._showSection=e),app.map._permission==="readonly"?super.setShowSection(
+,18),g.setAttribute("alt",u),g.style.padding="4px",app.map._permission===
+this._map.isReadOnlyMode()||(i>=0&&e>=0&&this._moveCursorToDropPoint(i,e),app.so
+ommentAvatarUrl=i.CommentAvatarUrl),this.UserCanWrite&&!app.isReadOnly()&&app.setPermission("edit"),
+!app.file.fileBasedView?this._map._permission==="edit"&&(app.socket.sendMessage("resetselection"),setTimeo
+if(u!=="true"&&(c.preventDefault(),!app.map.isReadOnlyMode())){var p=void 0;this.isPaddingClick(a,c,
+tion-currentslide",class:"startfromcurrent",pos:0}),app.map.isReadOnlyMode()&&(b=b.filter(function(O){
+o),!app.map.isReadOnlyMode()&&t._renameSection(i,e))},this),this._map.isEditMode()
+isReadOnlyMode()&&t._openSectionContextMenu(i,e,o)},this),a},_setSecti
+a.id="menu-"+e.id,this._map.isReadOnlyMode()&&r.L.DomUtil.addClass(a,"readonly");var n=r.L.DomUtil
+_map.isReadOnlyMode()||(this._map.fire("postMessage",{msgId:"UI_Save",args:
+return!1;if(this._map.isReadOnlyMode()&&e.type==="menu"){var t=this.options.allowedReadonlyM
+ineManagementMenus.includes(e.id)),!t)return!1}if(this._map.isReadOnlyMode())switch(e.id){case"\
+var t=[],a=this._map.getDocType(),n=this._map.isReadOnlyMode();n&&!app.file.editComment&&this._hiddenItems.
+isReadOnlyMode()){if(G.pointerType==="touch"){const ee=function(Qe){Qe
+return function(){this._map.isReadOnlyMode()||(this._tabForContextMenu=ae,this._renameSheet())}})(
+_map.isReadOnlyMode()){var i=document.activeElement;if(!(!i||!i.classList||
+Target:i}))}}},_openTabContextMenu:function(i){if(this._map.isReadOnlyMode())
+n,"bottom",!1,!1,!t)},_addDnDHandlers:function(i){this._map.isReadOnlyMode()||(i.setAttribute("d\
+isReadOnlyMode())return;const s=i.currentTarget.id.match(/\d+/);if(!s)
+if(i==="permissionmode")return Id(t.isReadOnlyMode,t.canUserWrite,a.map);if(i==="statepagenumber")return Y
+"disabled"||e.readOnlyDisabled&&t.map.isReadOnlyMode()),zt()):e.hideWhenEnabled&&Wn.commandName===e.
+!e),this.showItem("StateTableCellMenu",!e&&!this.map.isReadOnlyMode()),this.showItem("statetablebrea\
+k",!e&&!this.map.isReadOnlyMode()),this.showItem("shapesize-container",e)))}_updateTool
+grep: write error: Broken pipe
+== cool.html Collabora ==
+6:  Copyright the Collabora Online contributors.
+7:  Copyright Collabora Productivity Limited.
+13:<title>Collabora Office Preview</title>
+365:            <li class=&quot;toc-h2 m-v-0 webBasedCOOLOnly&quot;><a class=&quot;border-0 scroll-button&quot; href=&quot;#1327&quot;>Collaborative editing</a></li>
+407:    <h3 id=&quot;1327&quot; class=&quot;section-header&quot;>Collaborative editing</h3>
+1063:          <h1 id="product-name">Collabora Online</h1>
+1085:      data-mobile-app-name='Collabora Office Preview'
+1088:      data-vendor='Collabora Productivity Limited'
+== share/registry grep ==
+s/share/registry/res/registry_eo.xcd
+s/share/registry/res/registry_el.xcd
+s/share/registry/res/registry_es.xcd
+s/share/registry/res/registry_en-GB.xcd
+s/share/registry/res/registry_sl.xcd
+s/share/registry/res/registry_kk.xcd
+s/share/registry/res/registry_oc.xcd
+s/share/registry/res/registry_it.xcd
+s/share/registry/res/registry_zh-CN.xcd
+s/share/registry/res/registry_ga.xcd
+== program Collabora fayllar ==
+s/program/bootstrap.ini
+s/program/version.ini
