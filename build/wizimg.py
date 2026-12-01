@@ -39,3 +39,8 @@ for i, (w, h) in enumerate(B):
 for i, (w, h) in enumerate(S):
     p = os.path.join(out, 'wizs%d.bmp' % i); small(w, h).save(p); sn.append(p)
 print('rasmlar:', bn + sn)
+
+# hamkor logosi (o'rnatuvchining oxirgi sahifasi uchun)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hisobchi_logo
+hisobchi_logo.bmp(os.path.join(out, 'hisobchi.bmp')); print('hisobchi.bmp')
