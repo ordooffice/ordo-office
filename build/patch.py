@@ -148,5 +148,6 @@ if TR and os.path.isdir(TR):
         EX.update(json.load(open(ex, encoding='utf-8')))
     core_uz.apply(TR, S, EX)
 shutil.rmtree(os.path.join(C, 'images', 'ru'), ignore_errors=True)  # Ж/Ч belgilar o'rniga B/U
+sub_re = os.path.join(C, 'bundle.js'); _b = rd(sub_re); _b2 = re.sub(r'ru:\[[^\]]*\],', '', _b, count=1); wr(sub_re, _b2); print('ru ikonkalari:', _b != _b2)
 sub(os.path.join(C, 'global.js'), [('var k=e.coolParams.get("lang");', 'var k="ru-RU";')])
 print('tayyor')
