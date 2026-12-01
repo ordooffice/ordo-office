@@ -16,7 +16,7 @@ ExitText2=Örnatişni boşqa vaqtda yana işga tuşirişingiz mumkin.
 ExitYes=Ha, çiqiş
 ExitNo=Yöq, davom etiş
 HamkorLabel=HAMKORIMIZ
-HamkorText=— buxgalteriya, soliq va huquqiy xizmatlar
+HamkorText=Buxgalteriya, soliq va huquqiy xizmatlar
 '''
 src, dst = sys.argv[1], sys.argv[2]
 t = open(src, encoding='utf-8-sig').read()
