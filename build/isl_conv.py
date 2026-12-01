@@ -10,6 +10,11 @@ Launch=OrdoOffice'ni işga tuşiriş
 DotNet=.NET 8 Desktop Runtime örnatilmoqda (Windows ruxsat sörasa, "Да" ni bosing)…
 DocsName=OrdoDocs hujjati
 SheetsName=OrdoSheets jadvali
+ExitAsk=Örnatişdan çiqilsinmi?
+ExitText1=Örnatiş tugallanmadi. Hozir çiqsangiz, dastur örnatilmaydi.
+ExitText2=Örnatişni boşqa vaqtda yana işga tuşirişingiz mumkin.
+ExitYes=Ha, çiqiş
+ExitNo=Yöq, davom etiş
 '''
 src, dst = sys.argv[1], sys.argv[2]
 t = open(src, encoding='utf-8-sig').read()
