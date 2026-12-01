@@ -1,5 +1,5 @@
 # OrdoOffice: yadro (LibreOffice) satrlarini o'zbekchaga o'tkazish (MPL-2.0)
-import struct, sys, os, re, json, glob, html
+import struct, sys, os, re, json, glob, html, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import newalpha
 def read_mo(path):
     d=open(path,'rb').read()
@@ -78,7 +78,7 @@ def apply(uzdir, root, extra=None):
                 if mo!='for' and 'FUNCTION_NAMES' not in ks: v=newalpha.conv(v, ks)
                 cat[k]=v.encode('utf-8'); hit+=1
         for ek,ev in (extra or {}).items():
-            if ek.startswith('reg|') or ek.startswith('m|'): continue
+            if ek.startswith('reg|') or ek.startswith('m|') or ek.startswith('h|'): continue
             emo,rest=ek.split('|',1); emid=rest.split('\x04',1)[1]; kk=rest.encode('utf-8')
             if emo==mo and kk in cat:
                 ev=newalpha.conv(ev, emid)
@@ -88,6 +88,7 @@ def apply(uzdir, root, extra=None):
             ks=k.decode('utf-8','replace')
             if '\x04' not in ks or not cyr.search(cat[k].decode('utf-8','replace')): continue
             mid=ks.split('\x04',1)[1]; ev=(extra or {}).get('m|'+mo+'|'+mid)
+            if ev is None: ev=(extra or {}).get('h|'+mo+'|%08x'%zlib.crc32(mid.split('\0')[0].encode('utf-8')))
             if ev is None: continue
             ev=newalpha.conv(ev, mid)
             cat[k]=('\0'.join([ev]*3) if '\0' in mid else ev).encode('utf-8'); hit+=1
