@@ -1,0 +1,57 @@
+name: 3-ordooffice-yigish
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/build.yml', 'build/patch.py']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Snapshot yuklash
+        run: |
+          URL=https://www.collaboraoffice.com/downloads/Collabora-Office-Windows-Snapshot/
+          F=$(curl -s $URL | grep -o 'CollaboraOffice-Winx64-[0-9.]*-[0-9]*\.zip' | sort -V | tail -1)
+          echo "Asos: $F"
+          curl -sSL -o s.zip "$URL$F"
+          7z x -y -oOrdoOffice s.zip > /dev/null
+          rm s.zip
+          echo "== program ichida Collabora nomli fayllar =="; ls OrdoOffice/program | grep -i collabora || true
+      - name: Brendlash
+        run: |
+          python -m pip install -q pillow
+          python build/patch.py OrdoOffice
+      - name: Exe nomi va ikonka
+        run: |
+          curl -sSL -o rcedit.exe https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe
+          cd OrdoOffice/program
+          EXE="Collabora Office Preview.exe"
+          N=$(ls | grep -c '^Collabora Office Preview\.' || true)
+          if [ "$N" = "1" ]; then mv "$EXE" OrdoOffice.exe; EXE=OrdoOffice.exe; fi
+          echo "exe: $EXE"
+          ../../rcedit.exe "$EXE" --set-icon ../ordo.ico \
+            --set-version-string ProductName OrdoOffice \
+            --set-version-string FileDescription OrdoOffice \
+            --set-version-string CompanyName Ordo \
+            --set-version-string LegalCopyright "Ordo, MPL-2.0" \
+            --set-version-string OriginalFilename OrdoOffice.exe \
+            --set-version-string InternalName OrdoOffice \
+            --set-file-version 0.1.0.0 --set-product-version 0.1.0.0
+          cd ..
+          printf '@echo off\r\nstart "" "%%~dp0program\\%s" %%*\r\n' "$EXE" > "OrdoOffice.cmd"
+          cat OrdoOffice.cmd
+      - name: ZIP
+        run: |
+          7z a -tzip -mx=5 OrdoOffice-0.1.zip OrdoOffice > /dev/null
+          ls -la OrdoOffice-0.1.zip
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v0.1-sinov -y --cleanup-tag || true
+          gh release create v0.1-sinov OrdoOffice-0.1.zip --prerelease --title "OrdoOffice 0.1 (sinov)" --notes "Birinchi sinov yig'masi. Asos: Collabora Office (MPL-2.0)."
