@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "0.9"
+  #define APPVER "1.0"
 #endif
 
 [Setup]
@@ -54,15 +54,36 @@ Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Docs\shell\open\command"; Value
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets"; ValueType: string; ValueData: "{cm:SheetsName}"; Flags: uninsdeletekey; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\DefaultIcon"; ValueType: string; ValueData: "{app}\program\OrdoOffice.exe,0"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOffice.exe"" ""%1"""; Tasks: assoc
-Root: HKCU; Subkey: "Software\Classes\.odt\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Docs"; Flags: uninsdeletevalue; Tasks: assoc
+; Windows Default apps royxatida OrdoOffice chiqishi uchun
+Root: HKCU; Subkey: "Software\OrdoOffice"; Flags: uninsdeletekey; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "OrdoOffice"; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "OrdoDocs va OrdoSheets"; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\program\OrdoOffice.exe,0"; Tasks: assoc
+Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "OrdoOffice"; ValueData: "Software\OrdoOffice\Capabilities"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".docx"; ValueData: "OrdoOffice.Docs"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\.docx\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Docs"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".doc"; ValueData: "OrdoOffice.Docs"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\.doc\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Docs"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".odt"; ValueData: "OrdoOffice.Docs"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.odt\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Docs"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".rtf"; ValueData: "OrdoOffice.Docs"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\.rtf\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Docs"; Flags: uninsdeletevalue; Tasks: assoc
-Root: HKCU; Subkey: "Software\Classes\.txt\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Docs"; Flags: uninsdeletevalue; Tasks: assoc
-Root: HKCU; Subkey: "Software\Classes\.ods\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Sheets"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".docm"; ValueData: "OrdoOffice.Docs"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.docm\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Docs"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".dotx"; ValueData: "OrdoOffice.Docs"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.dotx\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Docs"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".xlsx"; ValueData: "OrdoOffice.Sheets"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\.xlsx\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Sheets"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".xls"; ValueData: "OrdoOffice.Sheets"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\.xls\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Sheets"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".ods"; ValueData: "OrdoOffice.Sheets"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.ods\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Sheets"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".csv"; ValueData: "OrdoOffice.Sheets"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\.csv\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Sheets"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".xlsm"; ValueData: "OrdoOffice.Sheets"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.xlsm\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Sheets"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".xltx"; ValueData: "OrdoOffice.Sheets"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.xltx\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Sheets"; Flags: uninsdeletevalue; Tasks: assoc
 
 [Run]
 Filename: "{tmp}\dotnet-desktop.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "{cm:DotNet}"; Flags: shellexec waituntilterminated; Check: NeedsDotNet
