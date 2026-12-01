@@ -7,9 +7,13 @@ SVG = {'mark-suite.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1
 
 def rd(p): return open(p, encoding='utf-8', errors='surrogateescape').read()
 def wr(p, t): open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(t)
+KEEP = ['Copyright the Collabora Online contributors', 'Copyright Collabora Productivity Limited',
+        '(C) Collabora Productivity', 'Copyright (C) Collabora Productivity']
 def sub(p, pairs):
     t = rd(p); o = t
+    for i, k in enumerate(KEEP): t = t.replace(k, '@@KEEP%d@@' % i)
     for a, b in pairs: t = t.replace(a, b)
+    for i, k in enumerate(KEEP): t = t.replace('@@KEEP%d@@' % i, k)
     wr(p, t); print('patch', p, 'ozgardi' if t != o else 'OZGARMADI')
 
 # 1) logolar
