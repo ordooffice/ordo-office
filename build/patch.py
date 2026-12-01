@@ -127,11 +127,17 @@ UZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uz
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import newalpha
 UZ = {k: newalpha.conv(v, k) for k, v in UZ.items()}  # yangi alifbo
+HELP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uz_help.json'), encoding='utf-8'))
+HELP = {k: newalpha.conv(v, k) for k, v in HELP.items()}  # yordam oynasi
+UZ = dict(HELP, **UZ)
 UZ['\u0000plural-forms'] = 'nplurals=1; plural=0;'
+HELP['\u0000plural-forms'] = 'nplurals=1; plural=0;'
 js = ("/* OrdoOffice: o'zbek tili (lotin) */\n(function(){var UZ=" + json.dumps(UZ, ensure_ascii=False, separators=(',', ':')) +
       ";var cur=Object.assign({},UZ);try{Object.defineProperty(window,'LOCALIZATIONS',{configurable:true,"
       "get:function(){return cur;},set:function(v){cur=Object.assign({},v||{},UZ);}});}catch(e){window.LOCALIZATIONS=cur;}"
-      "window.ORDO_UZ=UZ;})();\n")
+      "window.ORDO_UZ=UZ;var H=" + json.dumps(HELP, ensure_ascii=False, separators=(',', ':')) +
+      ";var ch=Object.assign({},H);try{Object.defineProperty(window,'LOCALIZATIONS_HELP',{configurable:true,"
+      "get:function(){return ch;},set:function(v){ch=Object.assign({},v||{},H);}});}catch(e){window.LOCALIZATIONS_HELP=ch;}})();\n")
 wr(os.path.join(C, 'ordo-uz.js'), js)
 p = os.path.join(C, 'cool.html'); t = rd(p); tag = '<script src="branding.js"></script>'
 if 'ordo-uz.js' not in t: t = t.replace(tag, '<script src="ordo-uz.js"></script>\n' + tag, 1)
