@@ -73,6 +73,7 @@ jobs:
           ISL="$(dirname "$ISCC")/Languages/Uzbek.isl"; [ -f "$ISL" ] || ISL=build/Uzbek.isl
           echo "til fayli: $ISL"
           python build/isl_conv.py "$ISL" build/Uzbek-yangi.isl
+          python build/wizimg.py build
           "$ISCC" build/ordo.iss
           ls -la out
       - name: Release
