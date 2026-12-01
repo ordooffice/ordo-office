@@ -112,7 +112,7 @@ p = os.path.join(C, 'branding.css'); wr(p, rd(p) + ORDO_CSS); print('ordo css qo
 for exe in glob.glob(os.path.join(S, 'program', '*.exe')):
     b = open(exe, 'rb').read(); old = b' - Collabora Office Preview'
     if old in b:
-        new = b' - OrdoOffice Desktop Suite'; assert len(new) == len(old); b = b.replace(old, new)
+        new = b' - OrdoOffice (ofis paketi)'  # 24 belgi; NUL bilan to'ldirish ishdan chiqaradi; assert len(new) == len(old); b = b.replace(old, new)
         open(exe, 'wb').write(b); print('sarlavha', exe)
 
 # 11) havolalar (Collabora sayti o'rniga)
