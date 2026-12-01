@@ -1,0 +1,49 @@
+name: 2-fayllarni-olish
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/olish.yml']
+permissions:
+  contents: write
+jobs:
+  olish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Snapshot yuklash
+        run: |
+          URL=https://www.collaboraoffice.com/downloads/Collabora-Office-Windows-Snapshot/
+          F=$(curl -s $URL | grep -o 'CollaboraOffice-Winx64-[0-9.]*-[0-9]*\.zip' | sort -V | tail -1)
+          echo "$F" > fname.txt
+          curl -sSL -o s.zip "$URL$F"
+          unzip -q s.zip -d s
+      - name: Kerakli fayllarni yig'ish
+        run: |
+          mkdir -p out/cool out/program
+          cp s/cool/branding*.js s/cool/branding*.css s/cool/cool.html s/cool/l10n-settings.js out/cool/
+          cp s/cool/l10n/localizations.json out/cool/
+          cp s/program/version.ini out/program/ || true
+          cp fname.txt out/
+          ls s > out/root.txt
+          ls -la s/program/*.exe > out/exe.txt
+          find s/cool -maxdepth 2 -type d > out/cool-dirs.txt
+          ls s/cool/l10n/uno s/cool/l10n/ui 2>/dev/null > out/l10n-list.txt; ls s/cool/l10n >> out/l10n-list.txt
+          ls s/program/resource > out/resource-list.txt
+          ls s/share/dictionaries > out/dict-list.txt
+          ls s/share/registry > out/registry-list.txt
+          cp s/program/*.ini out/program/ 2>/dev/null || true
+          cp s/program/*.xcd out/program/ 2>/dev/null || true
+          {
+            echo "== Collabora soni bundle.js =="; grep -o 'Collabora' s/cool/bundle.js | wc -l
+            echo "== Collabora iboralari =="; grep -oE '.{0,40}Collabora.{0,40}' s/cool/bundle.js | sort | uniq -c | sort -rn | head -80
+            echo "== readonly/edit =="; grep -oE '.{0,60}(startReadOnly|readonly_mode|EnableEditing|isReadOnly|PermissionReadOnly|permission=).{0,60}' s/cool/bundle.js | head -40
+            echo "== cool.html Collabora =="; grep -n 'Collabora' s/cool/cool.html | head -40
+            echo "== share/registry grep =="; grep -l 'Collabora' -r s/share/registry | head
+            echo "== program Collabora fayllar =="; grep -l 'Collabora' s/program/*.ini s/program/*.xcd 2>/dev/null
+          } > out/grep.txt 2>&1
+      - name: tahlil branchiga yuklash
+        run: |
+          cd out
+          git init -q -b tahlil
+          git config user.name ordo-bot; git config user.email bot@ordooffice.local
+          git add -A; git commit -qm "snapshot fayllari"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tahlil
