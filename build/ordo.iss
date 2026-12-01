@@ -1,13 +1,13 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
-#ifndef VER
-  #define VER "0.7"
+#ifndef APPVER
+  #define APPVER "0.7"
 #endif
 
 [Setup]
 AppId={{70C6A8D1-2B36-4587-AC7D-22C2676613ED}
 AppName=OrdoOffice
-AppVersion={#VER}
-AppVerName=OrdoOffice {#VER}
+AppVersion={#APPVER}
+AppVerName=OrdoOffice {#APPVER}
 AppPublisher=Ordo
 AppPublisherURL=https://github.com/ordooffice/ordo-office
 DefaultDirName={localappdata}\Programs\OrdoOffice
@@ -18,7 +18,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\out
-OutputBaseFilename=OrdoOffice-Ornatish-{#VER}
+OutputBaseFilename=OrdoOffice-Ornatish-{#APPVER}
 SetupIconFile=..\OrdoOffice\ordo.ico
 UninstallDisplayIcon={app}\program\OrdoOffice.exe
 UninstallDisplayName=OrdoOffice
