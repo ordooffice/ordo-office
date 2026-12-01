@@ -133,4 +133,14 @@ wr(os.path.join(C, 'ordo-uz.js'), js)
 p = os.path.join(C, 'cool.html'); t = rd(p); tag = '<script src="branding.js"></script>'
 if 'ordo-uz.js' not in t: t = t.replace(tag, '<script src="ordo-uz.js"></script>\n' + tag, 1)
 wr(p, t); print('ozbek tili:', len(UZ), 'satr')
+
+# 13) yadro satrlari o'zbekcha (LibreOffice tarjimalari) + interfeys tilini ru ga majburlash (ru ustiga uz yoziladi)
+TR = os.environ.get('ORDO_UZ_TR')
+if TR and os.path.isdir(TR):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import core_uz
+    ex = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'core_extra.json')
+    core_uz.apply(TR, S, json.load(open(ex, encoding='utf-8')) if os.path.exists(ex) else None)
+shutil.rmtree(os.path.join(C, 'images', 'ru'), ignore_errors=True)  # Ж/Ч belgilar o'rniga B/U
+sub(os.path.join(C, 'global.js'), [('var k=e.coolParams.get("lang");', 'var k="ru-RU";')])
 print('tayyor')
