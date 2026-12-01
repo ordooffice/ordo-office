@@ -1,0 +1,67 @@
+# OrdoOffice brendlash skripti (MPL-2.0). Ishlatish: python patch.py <snapshot_papka>
+import sys, os, re, shutil, base64, glob
+S = sys.argv[1]
+C = os.path.join(S, 'cool')
+SVG = {'mark-suite.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path d="M50 14 A36 36 0 0 0 50 86" fill="none" stroke="#2563EB" stroke-width="11.52"/><path d="M50 14 A36 36 0 0 1 50 86" fill="none" stroke="#16A34A" stroke-width="11.52"/><rect x="32.900000000000006" y="44.24" width="34.199999999999996" height="11.52" rx="5.76" fill="#F59E0B"/></svg>', 'mark-docs.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="36" fill="none" stroke="#2563EB" stroke-width="11.52"/><rect x="32.900000000000006" y="44.24" width="34.199999999999996" height="11.52" rx="5.76" fill="#F59E0B"/></svg>', 'mark-sheets.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="36" fill="none" stroke="#16A34A" stroke-width="11.52"/><rect x="32.900000000000006" y="44.24" width="34.199999999999996" height="11.52" rx="5.76" fill="#F59E0B"/><rect x="44.24" y="32.900000000000006" width="11.52" height="34.199999999999996" rx="5.76" fill="#F59E0B"/></svg>', 'full-logo.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120"><path d="M60 20 A40 40 0 0 0 60 100" fill="none" stroke="#2563EB" stroke-width="12.8"/><path d="M60 20 A40 40 0 0 1 60 100" fill="none" stroke="#16A34A" stroke-width="12.8"/><rect x="41" y="53.6" width="38" height="12.8" rx="6.4" fill="#F59E0B"/><text x="128" y="78" style="font-family:Segoe UI,Inter,Arial,sans-serif;font-weight:600;font-size:52px;fill:#1F2937;letter-spacing:-1px">OrdoOffice</text></svg>', 'full-logo-white.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120"><path d="M60 20 A40 40 0 0 0 60 100" fill="none" stroke="#2563EB" stroke-width="12.8"/><path d="M60 20 A40 40 0 0 1 60 100" fill="none" stroke="#16A34A" stroke-width="12.8"/><rect x="41" y="53.6" width="38" height="12.8" rx="6.4" fill="#F59E0B"/><text x="128" y="78" style="font-family:Segoe UI,Inter,Arial,sans-serif;font-weight:600;font-size:52px;fill:#FFFFFF;letter-spacing:-1px">OrdoOffice</text></svg>'}
+
+
+def rd(p): return open(p, encoding='utf-8', errors='surrogateescape').read()
+def wr(p, t): open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(t)
+def sub(p, pairs):
+    t = rd(p); o = t
+    for a, b in pairs: t = t.replace(a, b)
+    wr(p, t); print('patch', p, 'ozgardi' if t != o else 'OZGARMADI')
+
+# 1) logolar
+img = os.path.join(C, 'images')
+m = {
+ 'full-logo.svg': 'full-logo.svg', 'full-logo-white.svg': 'full-logo-white.svg',
+ 'toolbar-bg-logo.svg': 'mark-suite.svg', 'toolbar-bg-logo-dark.svg': 'mark-suite.svg',
+ 'toolbar-bg-logo-notebookbar.svg': 'mark-suite.svg',
+ 'compact-logo-text.svg': 'mark-docs.svg', 'compact-logo-spreadsheet.svg': 'mark-sheets.svg',
+ 'compact-logo-presentation.svg': 'mark-suite.svg', 'compact-logo-drawing.svg': 'mark-suite.svg',
+}
+for dst, s in m.items():
+    wr(os.path.join(img, dst), SVG[s]); print('logo', dst)
+for f in ['product-logo.svg', 'about-logo.svg', 'lokit-extra-img.svg', 'integrator-logo.svg']:
+    for p in glob.glob(os.path.join(C, '**', f), recursive=True):
+        wr(p, SVG['mark-suite.svg']); print('logo', p)
+wr(os.path.join(C, 'ordo-logo.svg'), SVG['mark-suite.svg'])
+
+# 2) ranglar (Collabora binafsha -> Ordo ko'k)
+cols = [('#504999', '#2563EB'), ('#38257a', '#1D4ED8'), ('#38257A', '#1D4ED8'), ('#8C86BC', '#93C5FD'), ('#8c86bc', '#93C5FD')]
+for f in glob.glob(os.path.join(C, 'branding*.css')) + [os.path.join(C, 'bundle.css')]:
+    if os.path.exists(f): sub(f, cols)
+
+# 3) nomlar
+names = [
+ ('Collabora Online Development Edition', 'OrdoOffice'),
+ ('Collabora Office Preview', 'OrdoOffice'),
+ ('Collabora Productivity Limited', 'Ordo'),
+ ('Collabora Productivity', 'Ordo'),
+ ('Collabora Online', 'OrdoOffice'),
+ ('Collabora Office', 'OrdoOffice'),
+ ('https://www.collaboraonline.com/', 'https://github.com/ordooffice/ordo-office'),
+]
+for f in ['cool.html', 'branding.js', 'bundle.js']:
+    sub(os.path.join(C, f), names)
+sub(os.path.join(S, 'program', 'bootstrap.ini'), [('ProductKey=Collabora Office 26.04', 'ProductKey=OrdoOffice 1.0'), ('CollaboraOffice/4', 'OrdoOffice/1')])
+
+# 4) ortiqcha imlo lug'atlari (faqat en va ru qoladi)
+d = os.path.join(S, 'share', 'dictionaries')
+for x in os.listdir(d):
+    if x not in ('dict-en', 'dict-ru'):
+        shutil.rmtree(os.path.join(d, x), ignore_errors=True)
+print('lugatlar:', os.listdir(d))
+
+# 5) ikonka fayli (Pillow bilan chiziladi)
+from PIL import Image, ImageDraw
+Z = 1024; im = Image.new('RGBA', (Z, Z), (0, 0, 0, 0)); g = ImageDraw.Draw(im)
+c = Z / 2; r = Z * 0.36; w = r * 0.32; L = r * 0.95; t = r * 0.32
+box = [c - r - w / 2, c - r - w / 2, c + r + w / 2, c + r + w / 2]
+g.arc(box, 90, 270, fill='#2563EB', width=int(w))
+g.arc(box, 270, 90, fill='#16A34A', width=int(w))
+g.rounded_rectangle([c - L / 2, c - t / 2, c + L / 2, c + t / 2], radius=t / 2, fill='#F59E0B')
+im = im.resize((256, 256), Image.LANCZOS)
+im.save(os.path.join(S, 'ordo.ico'), sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+print('tayyor')
