@@ -150,4 +150,12 @@ if TR and os.path.isdir(TR):
 shutil.rmtree(os.path.join(C, 'images', 'ru'), ignore_errors=True)  # Ж/Ч belgilar o'rniga B/U
 sub_re = os.path.join(C, 'bundle.js'); _b = rd(sub_re); _b2 = re.sub(r'ru:\[[^\]]*\],', '', _b, count=1); wr(sub_re, _b2); print('ru ikonkalari:', _b != _b2)
 sub(os.path.join(C, 'global.js'), [('var k=e.coolParams.get("lang");', 'var k="ru-RU";')])
+# 14) hujjat tili standart o'zbekcha (ruscha imlo tekshiruvi qizil chiziq tortmasin)
+XCD = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+  '<oor:data xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:oor="http://openoffice.org/2001/registry">'
+  '<dependency file="main"/>'
+  '<oor:component-data oor:name="Linguistic" oor:package="org.openoffice.Office"><node oor:name="General">'
+  '<prop oor:name="DefaultLocale" oor:op="fuse"><value>uz-UZ</value></prop>'
+  '</node></oor:component-data></oor:data>\n')
+wr(os.path.join(S, 'share', 'registry', 'ordo.xcd'), XCD); print('hujjat tili: uz-UZ')
 print('tayyor')
