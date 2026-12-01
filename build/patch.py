@@ -64,4 +64,50 @@ g.arc(box, 270, 90, fill='#16A34A', width=int(w))
 g.rounded_rectangle([c - L / 2, c - t / 2, c + L / 2, c + t / 2], radius=t / 2, fill='#F59E0B')
 im = im.resize((256, 256), Image.LANCZOS)
 im.save(os.path.join(S, 'ordo.ico'), sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+
+# 6) ochilish ekrani (Collabora "Welcome!" o'rniga)
+LOADER = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1920" height="1080" preserveAspectRatio="xMidYMid meet">'
+  '<rect width="1440" height="810" fill="#ffffff"/>'
+  '<g transform="translate(470 330)">'
+  '<path d="M75 15 A60 60 0 0 0 75 135" fill="none" stroke="#2563EB" stroke-width="19"/>'
+  '<path d="M75 15 A60 60 0 0 1 75 135" fill="none" stroke="#16A34A" stroke-width="19"/>'
+  '<rect x="46.5" y="65.5" width="57" height="19" rx="9.5" fill="#F59E0B"/>'
+  '<text x="175" y="100" style="font-family:Segoe UI,Arial,sans-serif;font-weight:600;font-size:72px;fill:#1F2937">OrdoOffice</text></g>'
+  '<g transform="translate(720 560)"><circle r="16" fill="none" stroke="#E5E7EB" stroke-width="4"/>'
+  '<path d="M0 -16 A16 16 0 0 1 16 0" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round">'
+  '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.9s" repeatCount="indefinite"/></path></g></svg>')
+wr(os.path.join(C, 'welcome', 'welcome.svg'), LOADER)
+sub(os.path.join(C, 'global.js'), [('background-color: #faf8fc;', 'background-color: #ffffff;')])
+
+# 7) bosh oyna sarlavhasidagi oq logo
+WHITE = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">'
+  '<circle cx="50" cy="50" r="36" fill="none" stroke="#ffffff" stroke-width="11.5"/>'
+  '<rect x="32.9" y="44.24" width="34.2" height="11.52" rx="5.76" fill="#F59E0B"/></svg>')
+wr(os.path.join(img, 'collabora-office-white.svg'), WHITE)
+
+# 8) bundle.js: Collabora slaydlarini o'chirish, faqat Hujjat va Jadval
+sub(os.path.join(C, 'bundle.js'), [
+ ('shouldWelcomeWithSlideshow:function(){if(!r.mode.isCODesktop())return!1;', 'shouldWelcomeWithSlideshow:function(){return!1;if(!r.mode.isCODesktop())return!1;'),
+ (',this.getBlankTemplate("impress"),this.getBlankTemplate("draw")]', ']'),
+ ('getNewViewBlankTemplates(){return["writer","calc","i\\\nmpress","draw"]', 'getNewViewBlankTemplates(){return["writer","calc"]'),
+])
+
+# 9) Ordo ranglari va yashiriladigan qismlar
+ORDO_CSS = """
+/* OrdoOffice */
+body:not([data-doctype]) .backstage-view{--doc-type:37,99,235 !important}
+[data-doctype='text']{--doc-type:37,99,235}
+[data-doctype='spreadsheet']{--doc-type:22,163,74}
+[data-theme='dark'] [data-doctype='text']{--doc-type:96,165,250}
+[data-theme='dark'] [data-doctype='spreadsheet']{--doc-type:74,222,128}
+#AIAssistant-tab-label,.AIAssistant-tab-label,[id^='AIAssistant']{display:none !important}
+"""
+p = os.path.join(C, 'branding.css'); wr(p, rd(p) + ORDO_CSS); print('ordo css qoshildi')
+
+# 10) exe ichidagi oyna sarlavhasi
+for exe in glob.glob(os.path.join(S, 'program', '*.exe')):
+    b = open(exe, 'rb').read(); old = b' - Collabora Office Preview'
+    if old in b:
+        new = b' - OrdoOffice'; b = b.replace(old, new + b'\x00' * (len(old) - len(new)))
+        open(exe, 'wb').write(b); print('sarlavha', exe)
 print('tayyor')
