@@ -165,4 +165,54 @@ XCD = ('<?xml version="1.0" encoding="UTF-8"?>\n'
   '<prop oor:name="DefaultLocale" oor:op="fuse"><value>uz-UZ</value></prop>'
   '</node></oor:component-data></oor:data>\n')
 wr(os.path.join(S, 'share', 'registry', 'ordo.xcd'), XCD); print('hujjat tili: uz-UZ')
+# 15) hamkor reklamasi: THE HISOBCHI (bosh oyna yon paneli pastida + "OrdoOffice haqida" oynasi)
+HAMKOR_JS = r"""
+/* OrdoOffice: hamkor - THE HISOBCHI */
+(function () {
+  var L = [
+    ['Telegram', 'https://t.me/thehisobchi', 'M21.5 4.2 2.9 11.4c-1 .4-1 1.5 0 1.8l4.6 1.4 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3.2-15.4c.2-.9-.7-1.6-1.6-1.4zM9.8 14.3l8.4-6.2-6.6 7.4-.3 3.3-1.5-4.5z'],
+    ['Instagram', 'https://instagram.com/thehisobchi', 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z'],
+    ['thehisobchi.uz', 'https://thehisobchi.uz', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.6 15.6 0 0 0-1.3-3.9A8 8 0 0 1 18.9 8zM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h3c.3 1.4.8 2.7 1.3 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.9C8.9 5.3 8.4 6.6 8.1 8zM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9zm2.3-5.9H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.9c.5-1.2 1-2.5 1.3-3.9h3a8 8 0 0 1-4.3 3.9zm1.7-5.9a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z']
+  ];
+  var CSS = '.ordo-hamkor{margin:8px 10px 16px;padding:10px 10px 8px;border:1px solid var(--color-toolbar-border,#ddd);border-radius:8px;font-family:inherit}'
+    + '.ordo-hamkor-yorliq{font-size:10px;letter-spacing:.6px;text-transform:uppercase;opacity:.6;margin-bottom:4px}'
+    + '.ordo-hamkor-nom{font-weight:800;font-size:14px;color:#5F6B2E;letter-spacing:.3px;line-height:1.2}'
+    + '[data-theme=dark] .ordo-hamkor-nom{color:#B5C46A}'
+    + '.ordo-hamkor-tavsif{font-size:11px;line-height:1.35;opacity:.8;margin:3px 0 6px}'
+    + '.ordo-hamkor a{display:flex;align-items:center;gap:6px;padding:3px 2px;font-size:12px;color:var(--color-main-text,#222);text-decoration:none;border-radius:4px;cursor:pointer}'
+    + '.ordo-hamkor a:hover{background:var(--color-background-darker,rgba(0,0,0,.06));color:#5F6B2E}'
+    + '.ordo-hamkor svg{width:14px;height:14px;flex:none;fill:currentColor;opacity:.75}'
+    + '.ordo-hamkor-haqida{margin-top:8px;font-size:12px}.ordo-hamkor-haqida b{color:#5F6B2E}'
+    + '.ordo-hamkor-haqida a{display:inline-flex;align-items:center;gap:4px;color:#5F6B2E}.ordo-hamkor-haqida svg{width:12px;height:12px;fill:currentColor}';
+  function och(url) { return function (e) { e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); }; }
+  function havola(x) {
+    var a = document.createElement('a'); a.href = x[1]; a.title = x[1]; a.addEventListener('click', och(x[1]));
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg>';
+    var s = document.createElement('span'); s.textContent = x[0]; a.appendChild(s); return a;
+  }
+  function kartochka() {
+    var d = document.createElement('div'); d.className = 'ordo-hamkor';
+    d.innerHTML = '<div class="ordo-hamkor-yorliq">Hamkorimiz</div><div class="ordo-hamkor-nom">THE HISOBCHI</div>'
+      + '<div class="ordo-hamkor-tavsif">Buxgalteriya, soliq va huquqiy xizmatlar</div>';
+    L.forEach(function (x) { d.appendChild(havola(x)); }); return d;
+  }
+  function qoy() {
+    document.querySelectorAll('.backstage-sidebar').forEach(function (sb) {
+      if (!sb.querySelector('.ordo-hamkor')) sb.appendChild(kartochka());
+    });
+    var ab = document.getElementById('about-dialog-info');
+    if (ab && !ab.querySelector('.ordo-hamkor-haqida')) {
+      var h = document.createElement('div'); h.className = 'ordo-hamkor-haqida';
+      h.innerHTML = 'Hamkorimiz: <b>THE HISOBCHI</b> — buxgalteriya, soliq va huquqiy xizmatlar. ';
+      h.appendChild(havola(L[2])).style.display = 'inline-flex'; ab.appendChild(h);
+    }
+  }
+  function boshla() {
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    qoy(); new MutationObserver(qoy).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boshla); else boshla();
+})();
+"""
+p = os.path.join(C, 'branding.js'); wr(p, rd(p) + HAMKOR_JS); print('hamkor kartochkasi')
 print('tayyor')
