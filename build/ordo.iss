@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "1.1"
+  #define APPVER "1.2"
 #endif
 
 [Setup]
@@ -49,10 +49,10 @@ Name: "{autodesktop}\OrdoOffice"; Filename: "{app}\program\OrdoOffice.exe"; Work
 
 [Registry]
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Docs"; ValueType: string; ValueData: "{cm:DocsName}"; Flags: uninsdeletekey; Tasks: assoc
-Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Docs\DefaultIcon"; ValueType: string; ValueData: "{app}\program\OrdoOffice.exe,0"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Docs\DefaultIcon"; ValueType: string; ValueData: "{app}\program\ordo-docs.ico"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Docs\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOffice.exe"" ""%1"""; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets"; ValueType: string; ValueData: "{cm:SheetsName}"; Flags: uninsdeletekey; Tasks: assoc
-Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\DefaultIcon"; ValueType: string; ValueData: "{app}\program\OrdoOffice.exe,0"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\DefaultIcon"; ValueType: string; ValueData: "{app}\program\ordo-sheets.ico"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOffice.exe"" ""%1"""; Tasks: assoc
 ; Windows Default apps royxatida OrdoOffice chiqishi uchun
 Root: HKCU; Subkey: "Software\OrdoOffice"; Flags: uninsdeletekey; Tasks: assoc
@@ -86,6 +86,7 @@ Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueTy
 Root: HKCU; Subkey: "Software\Classes\.xltx\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Sheets"; Flags: uninsdeletevalue; Tasks: assoc
 
 [Run]
+Filename: "{sys}\ie4uinit.exe"; Parameters: "-show"; Flags: runhidden nowait skipifdoesntexist
 Filename: "{tmp}\dotnet-desktop.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "{cm:DotNet}"; Flags: shellexec waituntilterminated; Check: NeedsDotNet
 Filename: "{app}\program\OrdoOffice.exe"; Description: "{cm:Launch}"; Flags: nowait postinstall skipifsilent
 
