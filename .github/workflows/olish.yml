@@ -41,6 +41,7 @@ jobs:
             echo "== share/registry grep =="; grep -l 'Collabora' -r s/share/registry | head
             echo "== program Collabora fayllar =="; grep -l 'Collabora' s/program/*.ini s/program/*.xcd 2>/dev/null
           } > out/grep.txt 2>&1
+          exit 0
       - name: tahlil branchiga yuklash
         run: |
           cd out
