@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "0.8"
+  #define APPVER "0.9"
 #endif
 
 [Setup]
