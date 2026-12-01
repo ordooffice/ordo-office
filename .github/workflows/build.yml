@@ -59,9 +59,25 @@ jobs:
         run: |
           7z a -tzip -mx=5 OrdoOffice-0.3.zip OrdoOffice > /dev/null
           ls -la OrdoOffice-0.3.zip
+      - name: O'rnatuvchi (Inno Setup)
+        run: |
+          for i in 1 2 3; do
+            curl -fsSL -o dotnet-desktop.exe https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe && [ "$(head -c2 dotnet-desktop.exe)" = "MZ" ] && break
+            echo ".NET yuklash qayta urinish $i"; sleep 15
+          done
+          [ "$(head -c2 dotnet-desktop.exe)" = "MZ" ]
+          ls -la dotnet-desktop.exe
+          choco install innosetup -y --no-progress > /dev/null || true
+          ISCC=$(ls /c/Program\ Files*/Inno\ Setup*/ISCC.exe 2>/dev/null | tail -1)
+          echo "ISCC: $ISCC"
+          ISL="$(dirname "$ISCC")/Languages/Uzbek.isl"; [ -f "$ISL" ] || ISL=build/Uzbek.isl
+          echo "til fayli: $ISL"
+          python build/isl_conv.py "$ISL" build/Uzbek-yangi.isl
+          "$ISCC" build/ordo.iss
+          ls -la out
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete v0.3-sinov -y --cleanup-tag || true
-          gh release create v0.3-sinov OrdoOffice-0.3.zip --prerelease --title "OrdoOffice 0.3 (sinov)" --notes "Sinov yig'masi. Asos: Collabora Office (MPL-2.0)."
+          gh release create v0.3-sinov OrdoOffice-0.3.zip out/OrdoOffice-Ornatish-*.exe --prerelease --title "OrdoOffice 0.3 (sinov)" --notes "Sinov yig'masi. Asos: Collabora Office (MPL-2.0)."
