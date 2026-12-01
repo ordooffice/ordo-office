@@ -78,11 +78,19 @@ def apply(uzdir, root, extra=None):
                 if mo!='for' and 'FUNCTION_NAMES' not in ks: v=newalpha.conv(v, ks)
                 cat[k]=v.encode('utf-8'); hit+=1
         for ek,ev in (extra or {}).items():
-            if ek.startswith('reg|'): continue
+            if ek.startswith('reg|') or ek.startswith('m|'): continue
             emo,rest=ek.split('|',1); emid=rest.split('\x04',1)[1]; kk=rest.encode('utf-8')
             if emo==mo and kk in cat:
                 ev=newalpha.conv(ev, emid)
                 cat[kk]=('\0'.join([ev]*3) if '\0' in emid else ev).encode('utf-8'); hit+=1
+        cyr=re.compile('[\u0400-\u04FF]')
+        for k in list(cat):
+            ks=k.decode('utf-8','replace')
+            if '\x04' not in ks or not cyr.search(cat[k].decode('utf-8','replace')): continue
+            mid=ks.split('\x04',1)[1]; ev=(extra or {}).get('m|'+mo+'|'+mid)
+            if ev is None: continue
+            ev=newalpha.conv(ev, mid)
+            cat[k]=('\0'.join([ev]*3) if '\0' in mid else ev).encode('utf-8'); hit+=1
         write_mo(mp,cat); tot+=len(cat)
     print('yadro .mo:',hit,'/',tot)
     xcd=os.path.join(root,'share','registry','res','registry_ru.xcd')
