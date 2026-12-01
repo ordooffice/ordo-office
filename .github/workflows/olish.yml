@@ -18,6 +18,7 @@ jobs:
           unzip -q s.zip -d s
       - name: Kerakli fayllarni yig'ish
         run: |
+          set +e
           mkdir -p out/cool out/program
           cp s/cool/branding*.js s/cool/branding*.css s/cool/cool.html s/cool/l10n-settings.js out/cool/
           cp s/cool/l10n/localizations.json out/cool/
