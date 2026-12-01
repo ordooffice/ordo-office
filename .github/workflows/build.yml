@@ -34,7 +34,11 @@ jobs:
           python build/patch.py OrdoOffice
       - name: Exe nomi va ikonka
         run: |
-          curl -sSL -o rcedit.exe https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe
+          for i in 1 2 3 4 5; do
+            curl -fsSL -o rcedit.exe https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe && [ "$(head -c2 rcedit.exe)" = "MZ" ] && break
+            echo "rcedit qayta urinish $i"; sleep 15
+          done
+          [ "$(head -c2 rcedit.exe)" = "MZ" ]
           cd OrdoOffice/program
           EXE="Collabora Office Preview.exe"
           N=$(ls | grep -c '^Collabora Office Preview\.' || true)
