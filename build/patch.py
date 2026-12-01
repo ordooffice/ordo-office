@@ -108,6 +108,12 @@ p = os.path.join(C, 'branding.css'); wr(p, rd(p) + ORDO_CSS); print('ordo css qo
 for exe in glob.glob(os.path.join(S, 'program', '*.exe')):
     b = open(exe, 'rb').read(); old = b' - Collabora Office Preview'
     if old in b:
-        new = b' - OrdoOffice'; b = b.replace(old, new + b'\x00' * (len(old) - len(new)))
+        new = b' - OrdoOffice'; b = b.replace(old, new + b' ' * (len(old) - len(new)))
         open(exe, 'wb').write(b); print('sarlavha', exe)
+
+# 11) havolalar (Collabora sayti o'rniga)
+p = os.path.join(C, 'branding.js'); t = rd(p)
+t = re.sub(r"var brandProductURL = [^;]*;", "var brandProductURL = 'https://github.com/ordooffice/ordo-office';", t)
+t = re.sub(r"var brandWebsiteURL = [^;]*;", "var brandWebsiteURL = '';", t)
+wr(p, t); print('havolalar')
 print('tayyor')
