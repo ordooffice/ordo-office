@@ -108,11 +108,11 @@ body:not([data-doctype]) .backstage-view{--doc-type:37,99,235 !important}
 """
 p = os.path.join(C, 'branding.css'); wr(p, rd(p) + ORDO_CSS); print('ordo css qoshildi')
 
-# 10) exe ichidagi oyna sarlavhasi
+# 10) exe ichidagi oyna sarlavhasi (bu nom AppData papka nomi ham, uzunligi aynan 27 bayt bo'lishi shart)
 for exe in glob.glob(os.path.join(S, 'program', '*.exe')):
     b = open(exe, 'rb').read(); old = b' - Collabora Office Preview'
     if old in b:
-        new = b' - OrdoOffice'; b = b.replace(old, new + b' ' * (len(old) - len(new)))
+        new = b' - OrdoOffice Desktop Suite'; assert len(new) == len(old); b = b.replace(old, new)
         open(exe, 'wb').write(b); print('sarlavha', exe)
 
 # 11) havolalar (Collabora sayti o'rniga)
