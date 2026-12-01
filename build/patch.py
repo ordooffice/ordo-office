@@ -124,6 +124,9 @@ wr(p, t); print('havolalar')
 # 12) o'zbek tili (lotin): build/uz.json -> cool/ordo-uz.js
 import json
 UZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uz.json'), encoding='utf-8'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import newalpha
+UZ = {k: newalpha.conv(v, k) for k, v in UZ.items()}  # yangi alifbo
 UZ['\u0000plural-forms'] = 'nplurals=1; plural=0;'
 js = ("/* OrdoOffice: o'zbek tili (lotin) */\n(function(){var UZ=" + json.dumps(UZ, ensure_ascii=False, separators=(',', ':')) +
       ";var cur=Object.assign({},UZ);try{Object.defineProperty(window,'LOCALIZATIONS',{configurable:true,"
@@ -139,8 +142,11 @@ TR = os.environ.get('ORDO_UZ_TR')
 if TR and os.path.isdir(TR):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import core_uz
-    ex = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'core_extra.json')
-    core_uz.apply(TR, S, json.load(open(ex, encoding='utf-8')) if os.path.exists(ex) else None)
+    import glob as _g
+    EX = {}
+    for ex in sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'core_extra*.json'))):
+        EX.update(json.load(open(ex, encoding='utf-8')))
+    core_uz.apply(TR, S, EX)
 shutil.rmtree(os.path.join(C, 'images', 'ru'), ignore_errors=True)  # Ж/Ч belgilar o'rniga B/U
 sub(os.path.join(C, 'global.js'), [('var k=e.coolParams.get("lang");', 'var k="ru-RU";')])
 print('tayyor')
