@@ -77,6 +77,10 @@ def apply(uzdir, root, extra=None):
                 v=uz[ks]
                 if mo!='for' and 'FUNCTION_NAMES' not in ks: v=newalpha.conv(v, ks)
                 cat[k]=v.encode('utf-8'); hit+=1
+        if mo=='for':  # funksiya nomlari doim inglizcha (Excel bilan bir xil)
+            for k in list(cat):
+                ks=k.decode('utf-8','replace')
+                if ks.startswith('RID_STRLIST_FUNCTION_NAMES\x04'): cat[k]=ks.split('\x04',1)[1].encode('utf-8')
         for ek,ev in (extra or {}).items():
             if ek.startswith('reg|') or ek.startswith('m|') or ek.startswith('h|'): continue
             emo,rest=ek.split('|',1); emid=rest.split('\x04',1)[1]; kk=rest.encode('utf-8')
