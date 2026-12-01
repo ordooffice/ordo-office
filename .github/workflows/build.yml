@@ -41,17 +41,17 @@ jobs:
             --set-version-string LegalCopyright "Ordo, MPL-2.0" \
             --set-version-string OriginalFilename OrdoOffice.exe \
             --set-version-string InternalName OrdoOffice \
-            --set-file-version 0.1.0.0 --set-product-version 0.1.0.0
+            --set-file-version 0.2.0.0 --set-product-version 0.2.0.0
           cd ..
           printf '@echo off\r\nstart "" "%%~dp0program\\%s" %%*\r\n' "$EXE" > "OrdoOffice.cmd"
           cat OrdoOffice.cmd
       - name: ZIP
         run: |
-          7z a -tzip -mx=5 OrdoOffice-0.1.zip OrdoOffice > /dev/null
-          ls -la OrdoOffice-0.1.zip
+          7z a -tzip -mx=5 OrdoOffice-0.2.zip OrdoOffice > /dev/null
+          ls -la OrdoOffice-0.2.zip
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v0.1-sinov -y --cleanup-tag || true
-          gh release create v0.1-sinov OrdoOffice-0.1.zip --prerelease --title "OrdoOffice 0.1 (sinov)" --notes "Birinchi sinov yig'masi. Asos: Collabora Office (MPL-2.0)."
+          gh release delete v0.2-sinov -y --cleanup-tag || true
+          gh release create v0.2-sinov OrdoOffice-0.2.zip --prerelease --title "OrdoOffice 0.2 (sinov)" --notes "Sinov yig'masi. Asos: Collabora Office (MPL-2.0)."
