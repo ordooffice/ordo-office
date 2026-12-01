@@ -2,7 +2,7 @@ name: 3-ordooffice-yigish
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/build.yml', 'build/patch.py', 'build/uz.json']
+    paths: ['.github/workflows/build.yml', 'build/**']
 permissions:
   contents: write
 jobs:
@@ -22,7 +22,13 @@ jobs:
           7z x -y -oOrdoOffice s.zip > /dev/null
           rm s.zip
           echo "== program ichida Collabora nomli fayllar =="; ls OrdoOffice/program | grep -i collabora || true
+      - name: O'zbekcha tarjimalar (LibreOffice)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/LibreOffice/translations.git tr
+          git -C tr sparse-checkout set source/uz
       - name: Brendlash
+        env:
+          ORDO_UZ_TR: tr/source/uz
         run: |
           python -m pip install -q pillow
           python build/patch.py OrdoOffice
