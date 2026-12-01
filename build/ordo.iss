@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "1.4"
+  #define APPVER "1.5"
 #endif
 
 [Setup]
@@ -109,4 +109,46 @@ begin
   Cancel := TaskDialogMsgBox(CustomMessage('ExitAsk'),
     CustomMessage('ExitText1') + #13#10#13#10 + CustomMessage('ExitText2'),
     mbConfirmation, MB_YESNO, [CustomMessage('ExitYes'), CustomMessage('ExitNo')], 0) = IDYES;
+end;
+
+// Oxirgi sahifada hamkor qatori: THE HISOBCHI (sayt havolasi bosilsa brauzerda ochiladi)
+procedure HamkorClick(Sender: TObject);
+var E: Integer;
+begin
+  ShellExec('open', 'https://thehisobchi.uz', '', '', SW_SHOWNORMAL, ewNoWait, E);
+end;
+
+procedure InitializeWizard;
+var B: TBevel; L1, L2, L3, L4: TNewStaticText; X, Y: Integer;
+begin
+  X := WizardForm.FinishedLabel.Left;
+  Y := WizardForm.FinishedPage.Height - ScaleY(66);
+  B := TBevel.Create(WizardForm);
+  B.Parent := WizardForm.FinishedPage;
+  B.Shape := bsFrame;
+  B.SetBounds(X, Y, WizardForm.FinishedLabel.Width, ScaleY(56));
+  L1 := TNewStaticText.Create(WizardForm);
+  L1.Parent := WizardForm.FinishedPage;
+  L1.Caption := CustomMessage('HamkorLabel');
+  L1.Font.Size := 7;
+  L1.Font.Color := clGray;
+  L1.Left := X + ScaleX(8); L1.Top := Y + ScaleY(5);
+  L2 := TNewStaticText.Create(WizardForm);
+  L2.Parent := WizardForm.FinishedPage;
+  L2.Caption := 'THE HISOBCHI';
+  L2.Font.Style := [fsBold];
+  L2.Font.Color := $2E6B5F;
+  L2.Left := X + ScaleX(8); L2.Top := Y + ScaleY(19);
+  L3 := TNewStaticText.Create(WizardForm);
+  L3.Parent := WizardForm.FinishedPage;
+  L3.Caption := CustomMessage('HamkorText');
+  L3.Left := L2.Left + L2.Width + ScaleX(4); L3.Top := L2.Top;
+  L4 := TNewStaticText.Create(WizardForm);
+  L4.Parent := WizardForm.FinishedPage;
+  L4.Caption := 'thehisobchi.uz';
+  L4.Font.Style := [fsUnderline];
+  L4.Font.Color := $2E6B5F;
+  L4.Cursor := crHand;
+  L4.OnClick := @HamkorClick;
+  L4.Left := X + ScaleX(8); L4.Top := Y + ScaleY(36);
 end;
