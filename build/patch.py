@@ -146,6 +146,7 @@ wr(p, t.replace('.hostname.replace(/^www\\./,"")', '.hostname')); print('www saq
 import json
 UZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uz.json'), encoding='utf-8'))
 UZ.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uz_slides.json'), encoding='utf-8')))  # OrdoSlides satrlari
+UZ.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uz_qoshimcha.json'), encoding='utf-8')))  # qolib ketgan satrlar (saqlash, nosozlik, shablonlar)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import newalpha
 UZ = {k: newalpha.conv(v, k) for k, v in UZ.items()}  # yangi alifbo
@@ -346,4 +347,29 @@ YANGI_CSS = ('\n/* OrdoOffice: yangilanish */\n'
   '[data-theme=dark] .ordo-yangi-t{color:#93C5FD}\n')
 p = os.path.join(C, 'branding.css'); wr(p, rd(p) + YANGI_CSS)
 p = os.path.join(C, 'branding.js'); wr(p, rd(p) + YANGI_JS); print('yangilanish tekshiruvi, versiya', VER)
+# 17) "Litsenziya ma'lumoti" sahifasi: tepasiga o'zbekcha OrdoOffice bloki (asl inglizcha matn MPL talabi bilan o'zgarmaydi)
+p = os.path.join(S, 'LICENSE.html'); t = rd(p)
+if 'ordo-litsenziya' not in t:
+    UZL = [newalpha.conv(x) for x in [
+        "Litsenziya va huquqiy maʼlumot",
+        "Barcha huquqlar himoyalangan.",
+        "OrdoOffice ochiq kodli Collabora Office va LibreOffice dasturlari asosida yaratilgan. Ular Mozilla Public License 2.0 (MPL 2.0) va boshqa ochiq litsenziyalar bilan tarqatiladi.",
+        "Quyida asl mualliflar va litsenziyalarning to'liq matni keltirilgan. Litsenziya talabiga ko'ra bu matn inglizcha, o'zgartirilmagan holda saqlanadi va faqat u yuridik kuchga ega."]]
+    BLOK = ('<div class="ordo-litsenziya" style="font-family:Segoe UI,Arial,sans-serif;margin:0 0 24px;border:1px solid #DBEAFE;border-radius:10px;overflow:hidden">'
+            '<div style="background:#1D4ED8;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px">'
+            '<span style="display:inline-block;width:40px;height:40px;background:#fff;border-radius:50%;flex:none">' + SVG['mark-suite.svg'].replace('width="100" height="100"', 'width="40" height="40"') + '</span>'
+            '<div><div style="font-size:20px;font-weight:600">' + UZL[0] + '</div>'
+            '<div style="font-size:13px;opacity:.85">OrdoOffice — OrdoDocs · OrdoSheets · OrdoSlides</div></div></div>'
+            '<div style="padding:14px 20px;font-size:14px;line-height:1.6;color:#1F2937">'
+            '<p style="margin:0 0 8px"><b>© 2026 OrdoOffice.</b> ' + UZL[1] + '</p>'
+            '<p style="margin:0 0 8px">' + UZL[2] + '</p>'
+            '<p style="margin:0;color:#6B7280;font-size:13px">' + UZL[3] + '</p></div></div>\n')
+    t = t.replace('<body>', '<body>\n' + BLOK, 1)
+    t = re.sub(r'(<title[^>]*>)Licensing and Legal information(</title>)', r'\1' + UZL[0] + r' — OrdoOffice\2', t, count=1)
+    wr(p, t); print('litsenziya sahifasi: ozbekcha blok')
+
+# 18) bosh oynadagi "Songgi" ro'yxati sanasi: "2026/12/02 at 23:17:17" -> "02.12.2026 23:17"
+p = os.path.join(C, 'bundle.js'); t = rd(p)
+t, n = re.subn(fz('return`${a}/${n}/${o} at ${s}:${l}:${d}`'), 'return`${o}.${n}.${a} ${s}:${l}`', t)
+wr(p, t); print('songgi sana formati:', n)
 print('tayyor')
