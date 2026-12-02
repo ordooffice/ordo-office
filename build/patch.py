@@ -285,8 +285,9 @@ YANGI_CSS = ('\n/* OrdoOffice: yangilanish */\n'
   '.ordo-yangi{margin:0 10px 10px;padding:10px;border-radius:8px;background:#EFF6FF;border:1px solid #BFDBFE;text-align:center;font-size:12px;color:#1F2937}\n'
   '.ordo-yangi-t{font-weight:700;color:#1D4ED8}\n'
   '.ordo-yangi-v{margin:2px 0 8px;opacity:.8}\n'
-  '.ordo-yangi button{background:#2563EB;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-size:12px;cursor:pointer}\n'
-  '.ordo-yangi button:hover{background:#1D4ED8}\n'
+  '.backstage-sidebar .ordo-yangi button{background:#2563EB !important;color:#fff !important;border:0 !important;border-radius:6px !important;padding:6px 14px !important;font-size:12px !important;cursor:pointer;box-shadow:none !important}\n'
+  '.backstage-sidebar .ordo-yangi button:hover{background:#1D4ED8 !important}\n'
+  '.backstage-sidebar .backstage-sidebar-tabs{flex:1 0 auto !important}\n'
   '[data-theme=dark] .ordo-yangi{background:#1E293B;border-color:#334155;color:#E5E7EB}\n'
   '[data-theme=dark] .ordo-yangi-t{color:#93C5FD}\n')
 p = os.path.join(C, 'branding.css'); wr(p, rd(p) + YANGI_CSS)
