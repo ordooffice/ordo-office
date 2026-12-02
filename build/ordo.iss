@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "2.3"
+  #define APPVER "2.4"
 #endif
 
 [Setup]
@@ -60,7 +60,7 @@ Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\shell\open\command"; Val
 ; Windows Default apps royxatida OrdoOffice chiqishi uchun
 Root: HKCU; Subkey: "Software\OrdoOffice"; Flags: uninsdeletekey; Tasks: assoc
 Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "OrdoOffice"; Tasks: assoc
-Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "OrdoDocs va OrdoSheets"; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "OrdoDocs, OrdoSheets va OrdoSlides"; Tasks: assoc
 Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\program\OrdoOffice.exe,0"; Tasks: assoc
 Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "OrdoOffice"; ValueData: "Software\OrdoOffice\Capabilities"; Flags: uninsdeletevalue; Tasks: assoc
 Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".docx"; ValueData: "OrdoOffice.Docs"; Tasks: assoc
@@ -88,6 +88,21 @@ Root: HKCU; Subkey: "Software\Classes\.xlsm\OpenWithProgids"; ValueType: none; V
 Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".xltx"; ValueData: "OrdoOffice.Sheets"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\.xltx\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Sheets"; Flags: uninsdeletevalue; Tasks: assoc
 
+Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Slides"; ValueType: string; ValueData: "{cm:SlidesName}"; Flags: uninsdeletekey; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Slides\DefaultIcon"; ValueType: string; ValueData: "{app}\program\ordo-slides.ico"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Slides\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOffice.exe"" ""%1"""; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".pptx"; ValueData: "OrdoOffice.Slides"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.pptx\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Slides"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".ppt"; ValueData: "OrdoOffice.Slides"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.ppt\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Slides"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".odp"; ValueData: "OrdoOffice.Slides"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.odp\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Slides"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".pps"; ValueData: "OrdoOffice.Slides"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.pps\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Slides"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".ppsx"; ValueData: "OrdoOffice.Slides"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.ppsx\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Slides"; Flags: uninsdeletevalue; Tasks: assoc
+Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".potx"; ValueData: "OrdoOffice.Slides"; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\.potx\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Slides"; Flags: uninsdeletevalue; Tasks: assoc
 [Run]
 Filename: "{sys}\ie4uinit.exe"; Parameters: "-show"; Flags: runhidden nowait skipifdoesntexist
 Filename: "{tmp}\dotnet-desktop.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "{cm:DotNet}"; Flags: shellexec waituntilterminated; Check: NeedsDotNet
