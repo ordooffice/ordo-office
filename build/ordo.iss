@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "2.4"
+  #define APPVER "2.5"
 #endif
 
 [Setup]
@@ -47,16 +47,16 @@ Source: "..\dotnet-desktop.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall; Ch
 Source: "hisobchi.bmp"; Flags: dontcopy
 
 [Icons]
-Name: "{autoprograms}\OrdoOffice"; Filename: "{app}\program\OrdoOffice.exe"; WorkingDir: "{app}\program"
-Name: "{autodesktop}\OrdoOffice"; Filename: "{app}\program\OrdoOffice.exe"; WorkingDir: "{app}\program"; Tasks: desktopicon
+Name: "{autoprograms}\OrdoOffice"; Filename: "{app}\program\OrdoOfficeStart.exe"; WorkingDir: "{app}\program"; IconFilename: "{app}\program\OrdoOffice.exe"; AppUserModelID: "OrdoOffice"
+Name: "{autodesktop}\OrdoOffice"; Filename: "{app}\program\OrdoOfficeStart.exe"; WorkingDir: "{app}\program"; IconFilename: "{app}\program\OrdoOffice.exe"; AppUserModelID: "OrdoOffice"; Tasks: desktopicon
 
 [Registry]
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Docs"; ValueType: string; ValueData: "{cm:DocsName}"; Flags: uninsdeletekey; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Docs\DefaultIcon"; ValueType: string; ValueData: "{app}\program\ordo-docs.ico"; Tasks: assoc
-Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Docs\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOffice.exe"" ""%1"""; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Docs\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOfficeStart.exe"" ""%1"""; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets"; ValueType: string; ValueData: "{cm:SheetsName}"; Flags: uninsdeletekey; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\DefaultIcon"; ValueType: string; ValueData: "{app}\program\ordo-sheets.ico"; Tasks: assoc
-Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOffice.exe"" ""%1"""; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOfficeStart.exe"" ""%1"""; Tasks: assoc
 ; Windows Default apps royxatida OrdoOffice chiqishi uchun
 Root: HKCU; Subkey: "Software\OrdoOffice"; Flags: uninsdeletekey; Tasks: assoc
 Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "OrdoOffice"; Tasks: assoc
@@ -90,7 +90,7 @@ Root: HKCU; Subkey: "Software\Classes\.xltx\OpenWithProgids"; ValueType: none; V
 
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Slides"; ValueType: string; ValueData: "{cm:SlidesName}"; Flags: uninsdeletekey; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Slides\DefaultIcon"; ValueType: string; ValueData: "{app}\program\ordo-slides.ico"; Tasks: assoc
-Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Slides\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOffice.exe"" ""%1"""; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Slides\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOfficeStart.exe"" ""%1"""; Tasks: assoc
 Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".pptx"; ValueData: "OrdoOffice.Slides"; Tasks: assoc
 Root: HKCU; Subkey: "Software\Classes\.pptx\OpenWithProgids"; ValueType: none; ValueName: "OrdoOffice.Slides"; Flags: uninsdeletevalue; Tasks: assoc
 Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities\FileAssociations"; ValueType: string; ValueName: ".ppt"; ValueData: "OrdoOffice.Slides"; Tasks: assoc
@@ -106,7 +106,7 @@ Root: HKCU; Subkey: "Software\Classes\.potx\OpenWithProgids"; ValueType: none; V
 [Run]
 Filename: "{sys}\ie4uinit.exe"; Parameters: "-show"; Flags: runhidden nowait skipifdoesntexist
 Filename: "{tmp}\dotnet-desktop.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "{cm:DotNet}"; Flags: shellexec waituntilterminated; Check: NeedsDotNet
-Filename: "{app}\program\OrdoOffice.exe"; Description: "{cm:Launch}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\program\OrdoOfficeStart.exe"; Description: "{cm:Launch}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 function NeedsDotNet: Boolean;
@@ -235,11 +235,22 @@ begin
   end;
 end;
 
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var RC: Integer;
+begin
+  // pastki panel yordamchisi (oynasiz) fayllarni band qilmasin
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM OrdoOfficeStart.exe', '', SW_HIDE, ewWaitUntilTerminated, RC);
+  Result := '';
+end;
+
 function InitializeUninstall: Boolean;
+var RC: Integer;
 begin
   Result := True;
   if Pos('/ORDOSORA', Uppercase(GetCmdTail)) > 0 then
     Result := TaskDialogMsgBox(CustomMessage('UnAsk'),
       CustomMessage('UnText1') + #13#10#13#10 + CustomMessage('UnText2'),
       mbConfirmation, MB_YESNO, [CustomMessage('UnYes'), CustomMessage('UnNo')], 0) = IDYES;
+  if Result then
+    Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM OrdoOfficeStart.exe', '', SW_HIDE, ewWaitUntilTerminated, RC);
 end;
