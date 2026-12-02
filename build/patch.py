@@ -231,6 +231,7 @@ HAMKOR_CSS = (
   '[data-theme=dark] .ordo-hamkor a.ordo-hamkor-sayt{color:#D6D9B0}\n'
   '.ordo-hamkor a.ordo-hamkor-sayt:hover{background:var(--color-background-darker,rgba(0,0,0,.06));text-decoration:underline}\n'
   '.ordo-hamkor svg{width:14px;height:14px;flex:none;fill:currentColor;opacity:.8}\n'
+  '.ordo-hamkor a.ordo-hamkor-sayt svg{display:none}\n'
   '.ordo-hamkor-haqida{margin-top:8px;font-size:12px}\n'
   '.ordo-hamkor-haqida b{color:#5F6B2E}\n'
   '.ordo-hamkor-haqida a{display:inline-flex;align-items:center;gap:4px;color:#5F6B2E}\n'
