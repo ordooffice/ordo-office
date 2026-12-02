@@ -41,11 +41,11 @@ for f in glob.glob(os.path.join(C, 'branding*.css')) + [os.path.join(C, 'bundle.
 names = [
  ('Collabora Online Development Edition', 'OrdoOffice'),
  ('Collabora Office Preview', 'OrdoOffice'),
- ('Collabora Productivity Limited', 'Ordo'),
- ('Collabora Productivity', 'Ordo'),
+ ('Collabora Productivity Limited', 'OrdoOffice'),
+ ('Collabora Productivity', 'OrdoOffice'),
  ('Collabora Online', 'OrdoOffice'),
  ('Collabora Office', 'OrdoOffice'),
- ('https://www.collaboraonline.com/', 'https://github.com/ordooffice/ordo-office'),
+ ('https://www.collaboraonline.com/', 'https://www.ordooffice.uz'),
 ]
 for f in ['cool.html', 'branding.js', 'bundle.js']:
     sub(os.path.join(C, f), names)
@@ -172,10 +172,12 @@ wr(os.path.join(S, 'share', 'registry', 'ordo.xcd'), XCD); print('hujjat tili: u
 HAMKOR_JS = r"""
 /* OrdoOffice: hamkor - THE HISOBCHI */
 (function () {
+  var VER = '@VER@';
   var L = [
     ['Telegram', 'https://t.me/thehisobchi', 'M21.5 4.2 2.9 11.4c-1 .4-1 1.5 0 1.8l4.6 1.4 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3.2-15.4c.2-.9-.7-1.6-1.6-1.4zM9.8 14.3l8.4-6.2-6.6 7.4-.3 3.3-1.5-4.5z'],
     ['Instagram', 'https://instagram.com/thehisobchi', 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z'],
     ['www.thehisobchi.uz', 'https://www.thehisobchi.uz', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.6 15.6 0 0 0-1.3-3.9A8 8 0 0 1 18.9 8zM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h3c.3 1.4.8 2.7 1.3 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.9C8.9 5.3 8.4 6.6 8.1 8zM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9zm2.3-5.9H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.9c.5-1.2 1-2.5 1.3-3.9h3a8 8 0 0 1-4.3 3.9zm1.7-5.9a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z']
+    ,['www.ordooffice.uz', 'https://www.ordooffice.uz', '']
   ];
   function och(url) { return function (e) { e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); }; }
   function havola(x) {
@@ -193,13 +195,38 @@ HAMKOR_JS = r"""
     document.querySelectorAll('.backstage-sidebar').forEach(function (sb) {
       if (!sb.querySelector('.ordo-hamkor')) sb.appendChild(kartochka());
     });
-    var ab = document.getElementById('about-dialog-info');
-    if (ab && !ab.querySelector('.ordo-hamkor-haqida')) {
-      var h = document.createElement('div'); h.className = 'ordo-hamkor-haqida';
-      h.innerHTML = 'Hamkorimiz: <b>THE HISOBCHI</b> \u2014 buxgalteriya, soliq va huquqiy xizmatlar. ';
-      h.appendChild(havola(L[2])).style.display = 'inline-flex'; ab.appendChild(h);
-    }
+    haqida();
     yuqori();
+  }
+  // "Dastur haqida" oynasi: logo tepada, nom, versiya, sayt, chiziq, hamkor
+  function haqida() {
+    var box = document.getElementById('about-dialog-box'); if (!box) return;
+    var d = box.querySelector('#about-dialog'); if (!d || d.classList.contains('ordo-about')) return;
+    var info = d.querySelector('#about-dialog-info'), head = d.querySelector('#about-dialog-header');
+    if (!info || !head || !info.querySelector('#coolwsd-version')) return;
+    d.classList.add('ordo-about');
+    var logo = d.querySelector('#product-logo'), nom = d.querySelector('#product-name');
+    if (logo) head.insertBefore(logo, head.firstChild);
+    var sub = document.createElement('div'); sub.className = 'ordo-about-sub';
+    sub.textContent = 'OrdoDocs \u00b7 OrdoSheets \u2014 versiya ' + VER;
+    if (nom) nom.after(sub); else head.appendChild(sub);
+    var sayt = document.createElement('a'); sayt.className = 'ordo-about-sayt'; sayt.href = L[3][1]; sayt.textContent = L[3][0];
+    sayt.addEventListener('click', och(L[3][1])); sub.after(sayt);
+    var h = document.createElement('div'); h.className = 'ordo-hamkor-haqida';
+    h.innerHTML = 'Hamkorimiz:\u00a0<b>THE HISOBCHI</b>\u00a0\u2014 buxgalteriya, soliq va huquqiy xizmatlar.<br>';
+    var a = document.createElement('a'); a.href = L[2][1]; a.textContent = L[2][0]; a.addEventListener('click', och(L[2][1])); h.appendChild(a);
+    sayt.after(h);
+    var w = info.querySelector('.about-dialog-website'); if (w) w.remove();
+    var v = info.querySelector('#coolwsd-version'); if (v && v.parentElement) v.parentElement.classList.add('ordo-yashir');
+    var win = box.closest('.jsdialog-window') || box.parentElement;
+    if (win) win.querySelectorAll('*').forEach(function (e) {
+      if (!d.contains(e) && e.children.length === 0 && e.textContent.trim() === 'OrdoOffice') e.textContent = 'OrdoOffice haqida';
+    });
+    var ok = document.getElementById('modal-dialog-about-dialog-box-yesbutton');
+    if (ok) {  // faqat "OK" matnini almashtiramiz, tugma tuzilishiga tegmaymiz
+      var tw = document.createTreeWalker(ok, NodeFilter.SHOW_TEXT), n;
+      while ((n = tw.nextNode())) if (n.nodeValue.trim() === 'OK') n.nodeValue = n.nodeValue.replace('OK', 'Yopi\u015f');
+    }
   }
   // hujjat oynasining yuqori rangli paneli: menyu bilan "Tahrirlas" orasida
   function yuqori() {
@@ -243,9 +270,26 @@ HAMKOR_CSS = (
   '-webkit-mask:url(' + HL.data_uri() + ') center/contain no-repeat;mask:url(' + HL.data_uri() + ') center/contain no-repeat}\n'
   '.ordo-hy-sayt{font-size:14px;color:#fff}\n'
   '.ordo-hamkor-yuqori:hover .ordo-hy-sayt{text-decoration:underline}\n'
+  '.backstage-sidebar .backstage-sidebar-link{font-size:12px !important;margin:0 8px 10px !important}\n'
+  '.ordo-about #about-dialog-header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:6px}\n'
+  '.ordo-about #about-dialog-header #product-logo{width:72px !important;height:72px !important;margin:0 auto !important;background-size:contain !important}\n'
+  '.ordo-about #product-name{margin:2px 0 0 !important;font-size:26px !important}\n'
+  '.ordo-about > hr,.ordo-about #about-dialog-logos,.ordo-about .ordo-yashir{display:none !important}\n'
+  '.ordo-about-sub{font-size:13px;opacity:.7}\n'
+  '.ordo-about a.ordo-about-sayt{font-size:15px;color:#2563EB;margin-top:4px}\n'
+  '.ordo-about .ordo-hamkor-haqida{display:block !important;text-align:center;border-top:1px solid var(--color-border,#e5e7eb);padding:10px 8px 0;margin-top:10px;font-size:12.5px;line-height:1.6;max-width:440px}\n'
+  '.ordo-about .ordo-hamkor-haqida a{color:#5F6B2E}\n'
+  '.ordo-about #about-dialog-container{display:block !important}\n'
+  '.ordo-about #about-dialog-info-container{width:100% !important;max-width:none !important;margin:0 !important}\n'
+  '.ordo-about #about-dialog-info-container{justify-content:center !important}\n'
+  '.ordo-about #about-dialog-info{align-items:center !important;width:100%}\n'
+  '.ordo-about #about-dialog-info > *{justify-content:center !important;margin-inline:auto !important;text-align:center !important}\n'
+  '.ordo-about .ordo-hamkor-haqida *{display:inline !important}\n'
+  '.ordo-about #about-dialog-info{text-align:center;font-size:11px;opacity:.65;margin-top:6px}\n'
   '@media (max-width:1150px){.ordo-hamkor-yuqori{display:none}}\n')
 p = os.path.join(C, 'branding.css'); wr(p, rd(p) + HAMKOR_CSS)  # CSP ichki <style> ni to'sadi, shuning uchun alohida faylda
-p = os.path.join(C, 'branding.js'); wr(p, rd(p) + HAMKOR_JS); print('hamkor kartochkasi')
+_v = re.search(r'#define APPVER "([^"]+)"', rd(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ordo.iss'))).group(1)
+p = os.path.join(C, 'branding.js'); wr(p, rd(p) + HAMKOR_JS.replace('@VER@', _v)); print('hamkor kartochkasi')
 # 16) yangilanishdan xabar berish: internet bo'lsa build/versiya.json tekshiriladi, yangi versiya bo'lsa bosh oynada xabar
 _iss = rd(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ordo.iss'))
 VER = re.search(r'#define APPVER "([^"]+)"', _iss).group(1)
