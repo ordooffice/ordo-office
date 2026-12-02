@@ -17,6 +17,12 @@ ExitYes=Ha, çiqiş
 ExitNo=Yöq, davom etiş
 HamkorLabel=HAMKORIMIZ
 HamkorText=Buxgalteriya, soliq va huquqiy xizmatlar
+SiteLabel=Dastur sayti:
+UnAsk=OrdoOffice öçirilsinmi?
+UnText1=OrdoOffice dasturi kompyuterdan öçiriladi.
+UnText2=Sizning hujjatlaringiz va jadvallaringiz öçirilmaydi.
+UnYes=Ha, öçiriş
+UnNo=Yöq, qoldiriş
 '''
 src, dst = sys.argv[1], sys.argv[2]
 t = open(src, encoding='utf-8-sig').read()
