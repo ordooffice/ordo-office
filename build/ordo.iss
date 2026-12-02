@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "1.7"
+  #define APPVER "1.8"
 #endif
 
 [Setup]
@@ -121,23 +121,19 @@ end;
 
 var HamkorY: Integer;
 
-procedure InitializeWizard;
-var P: TPanel; B: TBevel; Img: TBitmapImage; L1, L3, L4: TNewStaticText; X, Y, TX: Integer;
+// hamkor paneli (oynali panel: boshqa oynalar ostida qolib ketmasligi uchun)
+procedure HamkorPanel(Page: TNewNotebookPage; X, Y, W: Integer);
+var P: TPanel; B: TBevel; Img: TBitmapImage; L1, L3, L4: TNewStaticText; TX: Integer;
 begin
-  X := WizardForm.FinishedLabel.Left;
-  Y := WizardForm.FinishedPage.Height - ScaleY(70);
-  HamkorY := Y;
-  // oynali panel: RunList ostida qolib ketmasligi uchun
   P := TPanel.Create(WizardForm);
-  P.Parent := WizardForm.FinishedPage;
-  P.SetBounds(X, Y, WizardForm.FinishedLabel.Width, ScaleY(60));
+  P.Parent := Page;
+  P.SetBounds(X, Y, W, ScaleY(60));
   P.BevelOuter := bvNone;
   P.Color := clWindow;
   B := TBevel.Create(WizardForm);
   B.Parent := P;
   B.Shape := bsFrame;
   B.SetBounds(0, 0, P.Width, P.Height);
-  ExtractTemporaryFile('hisobchi.bmp');
   Img := TBitmapImage.Create(WizardForm);
   Img.Parent := P;
   Img.Bitmap.LoadFromFile(ExpandConstant('{tmp}\hisobchi.bmp'));
@@ -164,6 +160,17 @@ begin
   L4.Cursor := crHand;
   L4.OnClick := @HamkorClick;
   L4.Left := TX; L4.Top := ScaleY(38);
+end;
+
+procedure InitializeWizard;
+begin
+  ExtractTemporaryFile('hisobchi.bmp');
+  // oxirgi sahifa
+  HamkorY := WizardForm.FinishedPage.Height - ScaleY(70);
+  HamkorPanel(WizardForm.FinishedPage, WizardForm.FinishedLabel.Left, HamkorY, WizardForm.FinishedLabel.Width);
+  // o'rnatish jarayoni sahifasi
+  HamkorPanel(WizardForm.InstallingPage, WizardForm.ProgressGauge.Left,
+    WizardForm.InstallingPage.Height - ScaleY(66), WizardForm.ProgressGauge.Width);
 end;
 
 // RunList (oyna) rasm va ramkani yopib qo'ymasligi uchun uni qisqartiramiz
