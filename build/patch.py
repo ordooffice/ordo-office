@@ -165,7 +165,7 @@ XCD = ('<?xml version="1.0" encoding="UTF-8"?>\n'
   '<prop oor:name="DefaultLocale" oor:op="fuse"><value>uz-UZ</value></prop>'
   '</node></oor:component-data></oor:data>\n')
 wr(os.path.join(S, 'share', 'registry', 'ordo.xcd'), XCD); print('hujjat tili: uz-UZ')
-# 15) hamkor reklamasi: THE HISOBCHI (bosh oyna yon paneli pastida + "OrdoOffice haqida" oynasi)
+# 15) hamkor reklamasi: THE HISOBCHI (bosh oyna yon paneli, hujjat oynasining yuqori paneli, "OrdoOffice haqida" oynasi)
 HAMKOR_JS = r"""
 /* OrdoOffice: hamkor - THE HISOBCHI */
 (function () {
@@ -184,7 +184,7 @@ HAMKOR_JS = r"""
     var d = document.createElement('div'); d.className = 'ordo-hamkor';
     d.innerHTML = '<div class="ordo-hamkor-yorliq">Hamkorimiz</div><div class="ordo-hamkor-logo" role="img" aria-label="THE HISOBCHI"></div>'
       + '<div class="ordo-hamkor-tavsif">Buxgalteriya, soliq va huquqiy xizmatlar</div>';
-    L.forEach(function (x) { d.appendChild(havola(x)); }); return d;
+    var a = havola(L[2]); a.className = 'ordo-hamkor-sayt'; d.appendChild(a); return d;
   }
   function qoy() {
     document.querySelectorAll('.backstage-sidebar').forEach(function (sb) {
@@ -193,26 +193,19 @@ HAMKOR_JS = r"""
     var ab = document.getElementById('about-dialog-info');
     if (ab && !ab.querySelector('.ordo-hamkor-haqida')) {
       var h = document.createElement('div'); h.className = 'ordo-hamkor-haqida';
-      h.innerHTML = 'Hamkorimiz: <b>THE HISOBCHI</b> — buxgalteriya, soliq va huquqiy xizmatlar. ';
+      h.innerHTML = 'Hamkorimiz: <b>THE HISOBCHI</b> \u2014 buxgalteriya, soliq va huquqiy xizmatlar. ';
       h.appendChild(havola(L[2])).style.display = 'inline-flex'; ab.appendChild(h);
     }
-    holat();
+    yuqori();
   }
-  // hujjat oynasining pastki qatori (holat paneli): til yozuvidan keyin
-  function holat() {
-    var tb = document.getElementById('toolbar-down');
-    if (!tb) return;
-    var ex = tb.querySelector('.ordo-hamkor-holat'), til = document.getElementById('languagestatus'), lang = null;
-    if (til) { lang = til; while (lang.parentElement && lang.parentElement !== tb && lang.parentElement.children.length < 3) lang = lang.parentElement; }
-    if (ex && (!lang || ex.parentElement === lang.parentElement)) return;
-    if (ex) ex.remove();
-    var s = document.createElement('span'); s.className = 'ordo-hamkor-holat'; s.title = L[2][1];
-    s.innerHTML = '<b>THE HISOBCHI</b><span>thehisobchi.uz</span>';
+  // hujjat oynasining yuqori rangli paneli: menyu bilan "Tahrirlas" orasida
+  function yuqori() {
+    var nav = document.querySelector('.main-nav'), ul = document.getElementById('userListHeader');
+    if (!nav || !ul || ul.parentElement !== nav || nav.querySelector('.ordo-hamkor-yuqori')) return;
+    var s = document.createElement('div'); s.className = 'ordo-hamkor-yuqori'; s.title = L[2][1];
+    s.innerHTML = '<span class="ordo-hy-yorliq">Hamkorimiz:</span><span class="ordo-hy-logo" role="img" aria-label="THE HISOBCHI"></span><span class="ordo-hy-sayt">thehisobchi.uz</span>';
     s.addEventListener('click', och(L[2][1]));
-    if (lang && lang.parentElement) { lang.parentElement.insertBefore(s, lang.nextSibling); return; }
-    var qator = null;  // til yozuvi yo'q bo'lsa (masalan jadvalda): eng ko'p bandli qator oxiriga
-    tb.querySelectorAll('*').forEach(function (e) { if (e.children.length >= 3 && (!qator || e.children.length > qator.children.length)) qator = e; });
-    if (qator) qator.appendChild(s);
+    nav.insertBefore(s, ul);
   }
   function boshla() {
     qoy(); new MutationObserver(qoy).observe(document.body, { childList: true, subtree: true });
@@ -223,15 +216,30 @@ HAMKOR_JS = r"""
 import importlib.util as _iu
 _sp = _iu.spec_from_file_location('hisobchi_logo', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hisobchi_logo.py'))
 HL = _iu.module_from_spec(_sp); _sp.loader.exec_module(HL)
-HAMKOR_CSS = '\n/* OrdoOffice: hamkor - THE HISOBCHI */\n.ordo-hamkor{margin:8px 10px 16px;padding:10px 10px 8px;border:1px solid var(--color-toolbar-border,#ddd);border-radius:8px;font-family:inherit}\n.ordo-hamkor-yorliq{font-size:10px;letter-spacing:.6px;text-transform:uppercase;opacity:.6;margin-bottom:4px}\n.ordo-hamkor-tavsif{font-size:11px;line-height:1.35;opacity:.8;margin:3px 0 6px}\n.ordo-hamkor a{display:flex;align-items:center;gap:6px;padding:3px 2px;font-size:12px;color:var(--color-main-text,#222);text-decoration:none;border-radius:4px;cursor:pointer}\n.ordo-hamkor a:hover{background:var(--color-background-darker,rgba(0,0,0,.06));color:#5F6B2E}\n.ordo-hamkor svg{width:14px;height:14px;flex:none;fill:currentColor;opacity:.75}\n.ordo-hamkor-haqida{margin-top:8px;font-size:12px}\n.ordo-hamkor-haqida b{color:#5F6B2E}\n.ordo-hamkor-haqida a{display:inline-flex;align-items:center;gap:4px;color:#5F6B2E}\n.ordo-hamkor-haqida svg{width:12px;height:12px;fill:currentColor}\n' + (
-  '.ordo-hamkor-logo{width:96px;height:44px;margin:2px 0 4px;background-color:#696A30;'
-  '-webkit-mask:url(' + HL.data_uri() + ') left center/contain no-repeat;mask:url(' + HL.data_uri() + ') left center/contain no-repeat}\n'
+HAMKOR_CSS = (
+  '\n/* OrdoOffice: hamkor - THE HISOBCHI */\n'
+  '.ordo-hamkor{margin:8px 10px 16px;padding:10px 10px 10px;border:1px solid var(--color-toolbar-border,#ddd);border-radius:8px;font-family:inherit;text-align:center}\n'
+  '.ordo-hamkor-yorliq{font-size:10px;letter-spacing:.6px;text-transform:uppercase;opacity:.6;margin-bottom:4px}\n'
+  '.ordo-hamkor-logo{width:96px;height:44px;margin:2px auto 6px;background-color:#696A30;'
+  '-webkit-mask:url(' + HL.data_uri() + ') center/contain no-repeat;mask:url(' + HL.data_uri() + ') center/contain no-repeat}\n'
   '[data-theme=dark] .ordo-hamkor-logo{background-color:#D6D9B0}\n'
-  '.ordo-hamkor-holat{font-family:var(--cool-font,inherit);display:inline-flex;align-items:center;gap:8px;margin:0 14px;padding:0 6px;cursor:pointer;white-space:nowrap;'
-  'font-size:12px;color:var(--color-status-badge,#666);border-radius:4px}\n'
-  ".ordo-hamkor-holat b{font-family:'Century Gothic','Segoe UI',sans-serif;font-weight:700;letter-spacing:.8px;color:#696A30}\n"
-  '[data-theme=dark] .ordo-hamkor-holat b{color:#D6D9B0}\n'
-  '.ordo-hamkor-holat:hover span{text-decoration:underline}\n')
+  '.ordo-hamkor-tavsif{font-size:11px;line-height:1.35;opacity:.8;margin:3px 0 8px}\n'
+  '.ordo-hamkor a.ordo-hamkor-sayt{display:flex;justify-content:center;align-items:center;gap:6px;padding:3px 2px;font-size:12px;font-weight:600;color:#696A30;text-decoration:none;border-radius:4px;cursor:pointer}\n'
+  '[data-theme=dark] .ordo-hamkor a.ordo-hamkor-sayt{color:#D6D9B0}\n'
+  '.ordo-hamkor a.ordo-hamkor-sayt:hover{background:var(--color-background-darker,rgba(0,0,0,.06));text-decoration:underline}\n'
+  '.ordo-hamkor svg{width:14px;height:14px;flex:none;fill:currentColor;opacity:.8}\n'
+  '.ordo-hamkor-haqida{margin-top:8px;font-size:12px}\n'
+  '.ordo-hamkor-haqida b{color:#5F6B2E}\n'
+  '.ordo-hamkor-haqida a{display:inline-flex;align-items:center;gap:4px;color:#5F6B2E}\n'
+  '.ordo-hamkor-haqida svg{width:12px;height:12px;fill:currentColor}\n'
+  '.ordo-hamkor-yuqori{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto;margin-right:18px;padding-left:18px;height:28px;'
+  'border-left:1px solid rgba(255,255,255,.45);color:#fff;cursor:pointer;white-space:nowrap;font-family:var(--cool-font,inherit);align-self:center}\n'
+  '.ordo-hy-yorliq{font-size:12px;color:rgba(255,255,255,.75)}\n'
+  '.ordo-hy-logo{width:62px;height:28px;background-color:#fff;'
+  '-webkit-mask:url(' + HL.data_uri() + ') center/contain no-repeat;mask:url(' + HL.data_uri() + ') center/contain no-repeat}\n'
+  '.ordo-hy-sayt{font-size:14px;color:#fff}\n'
+  '.ordo-hamkor-yuqori:hover .ordo-hy-sayt{text-decoration:underline}\n'
+  '@media (max-width:1150px){.ordo-hamkor-yuqori{display:none}}\n')
 p = os.path.join(C, 'branding.css'); wr(p, rd(p) + HAMKOR_CSS)  # CSP ichki <style> ni to'sadi, shuning uchun alohida faylda
 p = os.path.join(C, 'branding.js'); wr(p, rd(p) + HAMKOR_JS); print('hamkor kartochkasi')
 print('tayyor')
