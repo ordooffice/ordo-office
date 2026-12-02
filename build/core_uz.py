@@ -45,7 +45,7 @@ def load_uz(officecfg_dir, fuzzy=False, src=None):
                 if src is not None: src[(parts[1],parts[2])]=mid
     return m
 TOK=re.compile(r'<oor:component-data\b[^>]*?oor:name="([^"]*)"[^>]*>|</oor:component-data>|<node\b[^>]*?oor:name="([^"]*)"[^>]*?(/?)>|</node>|<prop\b[^>]*?oor:name="([^"]*)"[^>]*?(/?)>|</prop>|(<value xml:lang="[^"]*">)(.*?)(</value>)',re.S)
-def merge(xcd, uz):
+def merge(xcd, uz, rmap=None):
     s=open(xcd,encoding='utf-8').read(); out=[]; pos=0; stack=[]; prop=None; hit=0; n=0
     for m in TOK.finditer(s):
         out.append(s[pos:m.start()]); pos=m.end(); g=m.group(0)
@@ -60,6 +60,8 @@ def merge(xcd, uz):
             n+=1; key=('.'.join(['','']+stack),prop)
             if key in uz:
                 g=m.group(6)+html.escape(newalpha.conv(uz[key]),quote=False)+m.group(8); hit+=1
+            elif rmap and ('%08x'%zlib.crc32(m.group(7).encode('utf-8'))) in rmap:  # ruscha qiymat bo'yicha (r|crc)
+                g=m.group(6)+html.escape(newalpha.conv(rmap['%08x'%zlib.crc32(m.group(7).encode('utf-8'))]),quote=False)+m.group(8); hit+=1
         out.append(g)
     out.append(s[pos:]); open(xcd,'w',encoding='utf-8').write(''.join(out)); return n,hit
 
@@ -82,7 +84,7 @@ def apply(uzdir, root, extra=None):
                 ks=k.decode('utf-8','replace')
                 if ks.startswith('RID_STRLIST_FUNCTION_NAMES\x04'): cat[k]=ks.split('\x04',1)[1].encode('utf-8')
         for ek,ev in (extra or {}).items():
-            if ek.startswith('reg|') or ek.startswith('m|') or ek.startswith('h|'): continue
+            if ek.startswith(('reg|', 'm|', 'h|', 'r|')): continue
             emo,rest=ek.split('|',1); emid=rest.split('\x04',1)[1]; kk=rest.encode('utf-8')
             if emo==mo and kk in cat:
                 ev=newalpha.conv(ev, emid)
@@ -104,4 +106,5 @@ def apply(uzdir, root, extra=None):
         for ek,ev in (extra or {}).items():
             if ek.startswith('reg|'):
                 _,a,b=ek.split('|',2); ru[(a,b)]=ev
-        print('registry:',merge(xcd,ru))
+        rmap={k[2:]:v for k,v in (extra or {}).items() if k.startswith('r|')}
+        print('registry:',merge(xcd,ru,rmap))
