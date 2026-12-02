@@ -212,10 +212,6 @@ HAMKOR_JS = r"""
     if (nom) nom.after(sub); else head.appendChild(sub);
     var sayt = document.createElement('a'); sayt.className = 'ordo-about-sayt'; sayt.href = L[3][1]; sayt.textContent = L[3][0];
     sayt.addEventListener('click', och(L[3][1])); sub.after(sayt);
-    var h = document.createElement('div'); h.className = 'ordo-hamkor-haqida';
-    h.innerHTML = 'Hamkorimiz:\u00a0<b>THE HISOBCHI</b>\u00a0\u2014 buxgalteriya, soliq va huquqiy xizmatlar.<br>';
-    var a = document.createElement('a'); a.href = L[2][1]; a.textContent = L[2][0]; a.addEventListener('click', och(L[2][1])); h.appendChild(a);
-    sayt.after(h);
     var w = info.querySelector('.about-dialog-website'); if (w) w.remove();
     var v = info.querySelector('#coolwsd-version'); if (v && v.parentElement) v.parentElement.classList.add('ordo-yashir');
     var win = box.closest('.jsdialog-window') || box.parentElement;
@@ -259,10 +255,6 @@ HAMKOR_CSS = (
   '.ordo-hamkor a.ordo-hamkor-sayt:hover{background:var(--color-background-darker,rgba(0,0,0,.06));text-decoration:underline}\n'
   '.ordo-hamkor svg{width:14px;height:14px;flex:none;fill:currentColor;opacity:.8}\n'
   '.ordo-hamkor a.ordo-hamkor-sayt svg{display:none}\n'
-  '.ordo-hamkor-haqida{margin-top:8px;font-size:12px}\n'
-  '.ordo-hamkor-haqida b{color:#5F6B2E}\n'
-  '.ordo-hamkor-haqida a{display:inline-flex;align-items:center;gap:4px;color:#5F6B2E}\n'
-  '.ordo-hamkor-haqida svg{width:12px;height:12px;fill:currentColor}\n'
   '.ordo-hamkor-yuqori{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto;margin-right:18px;padding-left:18px;height:28px;'
   'border-left:1px solid rgba(255,255,255,.45);color:#fff;cursor:pointer;white-space:nowrap;font-family:var(--cool-font,inherit);align-self:center}\n'
   '.ordo-hy-yorliq{font-size:12px;color:rgba(255,255,255,.75)}\n'
@@ -270,22 +262,22 @@ HAMKOR_CSS = (
   '-webkit-mask:url(' + HL.data_uri() + ') center/contain no-repeat;mask:url(' + HL.data_uri() + ') center/contain no-repeat}\n'
   '.ordo-hy-sayt{font-size:14px;color:#fff}\n'
   '.ordo-hamkor-yuqori:hover .ordo-hy-sayt{text-decoration:underline}\n'
-  '.backstage-sidebar .backstage-sidebar-link{font-size:12px !important;margin:0 8px 10px !important}\n'
+  '.backstage-sidebar .backstage-sidebar-link{font-size:12px !important;margin:0 8px 0 !important;padding:2px 8px !important;justify-content:center !important;text-align:center !important}\n'
+  '.backstage-sidebar .ordo-hamkor{margin-top:4px !important}\n'
   '.ordo-about #about-dialog-header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:6px}\n'
   '.ordo-about #about-dialog-header #product-logo{width:72px !important;height:72px !important;margin:0 auto !important;background-size:contain !important}\n'
   '.ordo-about #product-name{margin:2px 0 0 !important;font-size:26px !important}\n'
   '.ordo-about > hr,.ordo-about #about-dialog-logos,.ordo-about .ordo-yashir{display:none !important}\n'
   '.ordo-about-sub{font-size:13px;opacity:.7}\n'
   '.ordo-about a.ordo-about-sayt{font-size:15px;color:#2563EB;margin-top:4px}\n'
-  '.ordo-about .ordo-hamkor-haqida{display:block !important;text-align:center;border-top:1px solid var(--color-border,#e5e7eb);padding:10px 8px 0;margin-top:10px;font-size:12.5px;line-height:1.6;max-width:440px}\n'
-  '.ordo-about .ordo-hamkor-haqida a{color:#5F6B2E}\n'
   '.ordo-about #about-dialog-container{display:block !important}\n'
   '.ordo-about #about-dialog-info-container{width:100% !important;max-width:none !important;margin:0 !important}\n'
   '.ordo-about #about-dialog-info-container{justify-content:center !important}\n'
   '.ordo-about #about-dialog-info{align-items:center !important;width:100%}\n'
   '.ordo-about #about-dialog-info > *{justify-content:center !important;margin-inline:auto !important;text-align:center !important}\n'
-  '.ordo-about .ordo-hamkor-haqida *{display:inline !important}\n'
-  '.ordo-about #about-dialog-info{text-align:center;font-size:11px;opacity:.65;margin-top:6px}\n'
+  '.ordo-about #about-dialog-info{text-align:center;font-size:11px;color:#777;gap:0 !important;max-width:420px;margin:18px auto 0 !important;padding-top:12px;border-top:1px solid var(--color-border,#e5e7eb)}\n'
+  '.ordo-about #about-dialog-info > :empty{display:none !important}\n'
+  '.ordo-about #about-dialog-info p,.ordo-about #about-dialog-info > *{margin-top:0 !important;margin-bottom:0 !important;padding:0 !important;line-height:1.5}\n'
   '@media (max-width:1150px){.ordo-hamkor-yuqori{display:none}}\n')
 p = os.path.join(C, 'branding.css'); wr(p, rd(p) + HAMKOR_CSS)  # CSP ichki <style> ni to'sadi, shuning uchun alohida faylda
 _v = re.search(r'#define APPVER "([^"]+)"', rd(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ordo.iss'))).group(1)
