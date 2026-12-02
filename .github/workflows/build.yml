@@ -59,6 +59,11 @@ jobs:
           cd ..
           printf '@echo off\r\nstart "" "%%~dp0program\\%s" %%*\r\n' "$EXE" > "OrdoOffice.cmd"
           cat OrdoOffice.cmd
+      - name: Pastki panel yordamchisi (OrdoOfficeStart.exe)
+        run: |
+          CSC=/c/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe
+          MSYS2_ARG_CONV_EXCL='*' "$CSC" -nologo -target:winexe -win32icon:OrdoOffice\\ordo.ico -out:OrdoOffice\\program\\OrdoOfficeStart.exe build\\ordo_panel.cs
+          ls -la OrdoOffice/program/OrdoOfficeStart.exe
       - name: ZIP
         run: |
           7z a -tzip -mx=5 OrdoOffice-0.3.zip OrdoOffice > /dev/null
