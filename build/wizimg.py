@@ -4,11 +4,12 @@ from PIL import Image, ImageDraw, ImageFont
 out = sys.argv[1] if len(sys.argv) > 1 else '.'
 def mark(sz):
     Z = sz * 4; im = Image.new('RGBA', (Z, Z), (0, 0, 0, 0)); g = ImageDraw.Draw(im)
-    c = Z / 2; r = Z * 0.36; w = r * 0.32; L = r * 0.95; t = r * 0.32
+    c = Z / 2; r = Z * 0.36; w = r * 0.32
     box = [c - r - w / 2, c - r - w / 2, c + r + w / 2, c + r + w / 2]
     g.arc(box, 90, 270, fill='#2563EB', width=int(w))
     g.arc(box, 270, 90, fill='#16A34A', width=int(w))
-    g.rounded_rectangle([c - L / 2, c - t / 2, c + L / 2, c + t / 2], radius=t / 2, fill='#F59E0B')
+    ri = Z * 0.15; wi = Z * 0.10  # ichki sariq halqa
+    g.ellipse([c - ri - wi / 2, c - ri - wi / 2, c + ri + wi / 2, c + ri + wi / 2], outline='#F59E0B', width=int(wi))
     return im.resize((sz, sz), Image.LANCZOS)
 def font(px, bold=True):
     for f in (['segoeuib.ttf', 'seguisb.ttf'] if bold else ['segoeui.ttf']) + ['arialbd.ttf', 'DejaVuSans-Bold.ttf']:
