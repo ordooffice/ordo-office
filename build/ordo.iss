@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "1.6"
+  #define APPVER "1.7"
 #endif
 
 [Setup]
@@ -119,40 +119,56 @@ begin
   ShellExec('open', 'https://thehisobchi.uz', '', '', SW_SHOWNORMAL, ewNoWait, E);
 end;
 
+var HamkorY: Integer;
+
 procedure InitializeWizard;
-var B: TBevel; Img: TBitmapImage; L1, L3, L4: TNewStaticText; X, Y, TX: Integer;
+var P: TPanel; B: TBevel; Img: TBitmapImage; L1, L3, L4: TNewStaticText; X, Y, TX: Integer;
 begin
   X := WizardForm.FinishedLabel.Left;
   Y := WizardForm.FinishedPage.Height - ScaleY(70);
+  HamkorY := Y;
+  // oynali panel: RunList ostida qolib ketmasligi uchun
+  P := TPanel.Create(WizardForm);
+  P.Parent := WizardForm.FinishedPage;
+  P.SetBounds(X, Y, WizardForm.FinishedLabel.Width, ScaleY(60));
+  P.BevelOuter := bvNone;
+  P.Color := clWindow;
   B := TBevel.Create(WizardForm);
-  B.Parent := WizardForm.FinishedPage;
+  B.Parent := P;
   B.Shape := bsFrame;
-  B.SetBounds(X, Y, WizardForm.FinishedLabel.Width, ScaleY(60));
+  B.SetBounds(0, 0, P.Width, P.Height);
   ExtractTemporaryFile('hisobchi.bmp');
   Img := TBitmapImage.Create(WizardForm);
-  Img.Parent := WizardForm.FinishedPage;
+  Img.Parent := P;
   Img.Bitmap.LoadFromFile(ExpandConstant('{tmp}\hisobchi.bmp'));
   Img.Stretch := True;
-  Img.SetBounds(X + ScaleX(10), Y + ScaleY(9), ScaleX(92), ScaleY(42));
+  Img.SetBounds(ScaleX(10), ScaleY(9), ScaleX(92), ScaleY(42));
   Img.Cursor := crHand;
   Img.OnClick := @HamkorClick;
-  TX := X + ScaleX(114);
+  TX := ScaleX(114);
   L1 := TNewStaticText.Create(WizardForm);
-  L1.Parent := WizardForm.FinishedPage;
+  L1.Parent := P;
   L1.Caption := CustomMessage('HamkorLabel');
   L1.Font.Size := 7;
   L1.Font.Color := clGray;
-  L1.Left := TX; L1.Top := Y + ScaleY(7);
+  L1.Left := TX; L1.Top := ScaleY(7);
   L3 := TNewStaticText.Create(WizardForm);
-  L3.Parent := WizardForm.FinishedPage;
+  L3.Parent := P;
   L3.Caption := CustomMessage('HamkorText');
-  L3.Left := TX; L3.Top := Y + ScaleY(21);
+  L3.Left := TX; L3.Top := ScaleY(21);
   L4 := TNewStaticText.Create(WizardForm);
-  L4.Parent := WizardForm.FinishedPage;
+  L4.Parent := P;
   L4.Caption := 'thehisobchi.uz';
   L4.Font.Style := [fsUnderline];
   L4.Font.Color := $306A69;
   L4.Cursor := crHand;
   L4.OnClick := @HamkorClick;
-  L4.Left := TX; L4.Top := Y + ScaleY(38);
+  L4.Left := TX; L4.Top := ScaleY(38);
+end;
+
+// RunList (oyna) rasm va ramkani yopib qo'ymasligi uchun uni qisqartiramiz
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if (CurPageID = wpFinished) and (WizardForm.RunList.Top + WizardForm.RunList.Height > HamkorY) then
+    WizardForm.RunList.Height := HamkorY - WizardForm.RunList.Top - ScaleY(6);
 end;
