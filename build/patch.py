@@ -2,7 +2,7 @@
 import sys, os, re, shutil, base64, glob
 S = sys.argv[1]
 C = os.path.join(S, 'cool')
-SVG = {'mark-suite.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path d="M50 14 A36 36 0 0 0 50 86" fill="none" stroke="#2563EB" stroke-width="11.52"/><path d="M50 14 A36 36 0 0 1 50 86" fill="none" stroke="#16A34A" stroke-width="11.52"/><rect x="32.900000000000006" y="44.24" width="34.199999999999996" height="11.52" rx="5.76" fill="#F59E0B"/></svg>', 'mark-docs.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="36" fill="none" stroke="#2563EB" stroke-width="11.52"/><rect x="32.900000000000006" y="44.24" width="34.199999999999996" height="11.52" rx="5.76" fill="#F59E0B"/></svg>', 'mark-sheets.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="36" fill="none" stroke="#16A34A" stroke-width="11.52"/><rect x="32.900000000000006" y="44.24" width="34.199999999999996" height="11.52" rx="5.76" fill="#F59E0B"/><rect x="44.24" y="32.900000000000006" width="11.52" height="34.199999999999996" rx="5.76" fill="#F59E0B"/></svg>', 'full-logo.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120"><path d="M60 20 A40 40 0 0 0 60 100" fill="none" stroke="#2563EB" stroke-width="12.8"/><path d="M60 20 A40 40 0 0 1 60 100" fill="none" stroke="#16A34A" stroke-width="12.8"/><rect x="41" y="53.6" width="38" height="12.8" rx="6.4" fill="#F59E0B"/><text x="128" y="78" style="font-family:Segoe UI,Inter,Arial,sans-serif;font-weight:600;font-size:52px;fill:#1F2937;letter-spacing:-1px">OrdoOffice</text></svg>', 'full-logo-white.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120"><path d="M60 20 A40 40 0 0 0 60 100" fill="none" stroke="#2563EB" stroke-width="12.8"/><path d="M60 20 A40 40 0 0 1 60 100" fill="none" stroke="#16A34A" stroke-width="12.8"/><rect x="41" y="53.6" width="38" height="12.8" rx="6.4" fill="#F59E0B"/><text x="128" y="78" style="font-family:Segoe UI,Inter,Arial,sans-serif;font-weight:600;font-size:52px;fill:#FFFFFF;letter-spacing:-1px">OrdoOffice</text></svg>'}
+SVG = {'mark-suite.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path d="M50 14 A36 36 0 0 0 50 86" fill="none" stroke="#2563EB" stroke-width="11.52"/><path d="M50 14 A36 36 0 0 1 50 86" fill="none" stroke="#16A34A" stroke-width="11.52"/><circle cx="50" cy="50" r="15" fill="none" stroke="#F59E0B" stroke-width="10"/></svg>', 'mark-docs.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="36" fill="none" stroke="#2563EB" stroke-width="11.52"/><rect x="32.9" y="44.24" width="34.2" height="11.52" rx="5.76" fill="#2563EB"/></svg>', 'mark-sheets.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="36" fill="none" stroke="#16A34A" stroke-width="11.52"/><rect x="32.9" y="44.24" width="34.2" height="11.52" rx="5.76" fill="#16A34A"/><rect x="44.24" y="32.9" width="11.52" height="34.2" rx="5.76" fill="#16A34A"/></svg>', 'mark-slides.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="36" fill="none" stroke="#F59E0B" stroke-width="11.52"/><path d="M43 36 L64 50 L43 64 Z" fill="#F59E0B" stroke="#F59E0B" stroke-width="6" stroke-linejoin="round"/></svg>', 'mark-docs-white.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="36" fill="none" stroke="#FFFFFF" stroke-width="11.52"/><rect x="32.9" y="44.24" width="34.2" height="11.52" rx="5.76" fill="#FFFFFF"/></svg>', 'mark-sheets-white.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="36" fill="none" stroke="#FFFFFF" stroke-width="11.52"/><rect x="32.9" y="44.24" width="34.2" height="11.52" rx="5.76" fill="#FFFFFF"/><rect x="44.24" y="32.9" width="11.52" height="34.2" rx="5.76" fill="#FFFFFF"/></svg>', 'mark-slides-white.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="36" fill="none" stroke="#FFFFFF" stroke-width="11.52"/><path d="M43 36 L64 50 L43 64 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/></svg>', 'full-logo.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120"><path d="M60 20 A40 40 0 0 0 60 100" fill="none" stroke="#2563EB" stroke-width="12.8"/><path d="M60 20 A40 40 0 0 1 60 100" fill="none" stroke="#16A34A" stroke-width="12.8"/><circle cx="60" cy="60" r="16.7" fill="none" stroke="#F59E0B" stroke-width="11.1"/><text x="128" y="78" style="font-family:Segoe UI,Inter,Arial,sans-serif;font-weight:600;font-size:52px;fill:#1F2937;letter-spacing:-1px">OrdoOffice</text></svg>', 'full-logo-white.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120"><path d="M60 20 A40 40 0 0 0 60 100" fill="none" stroke="#2563EB" stroke-width="12.8"/><path d="M60 20 A40 40 0 0 1 60 100" fill="none" stroke="#16A34A" stroke-width="12.8"/><circle cx="60" cy="60" r="16.7" fill="none" stroke="#F59E0B" stroke-width="11.1"/><text x="128" y="78" style="font-family:Segoe UI,Inter,Arial,sans-serif;font-weight:600;font-size:52px;fill:#FFFFFF;letter-spacing:-1px">OrdoOffice</text></svg>'}
 
 
 def rd(p): return open(p, encoding='utf-8', errors='surrogateescape').read()
@@ -22,11 +22,13 @@ m = {
  'full-logo.svg': 'full-logo.svg', 'full-logo-white.svg': 'full-logo-white.svg',
  'toolbar-bg-logo.svg': 'mark-suite.svg', 'toolbar-bg-logo-dark.svg': 'mark-suite.svg',
  'toolbar-bg-logo-notebookbar.svg': 'mark-suite.svg',
- 'compact-logo-text.svg': 'mark-docs.svg', 'compact-logo-spreadsheet.svg': 'mark-sheets.svg',
- 'compact-logo-presentation.svg': 'mark-suite.svg', 'compact-logo-drawing.svg': 'mark-suite.svg',
+ 'compact-logo-text.svg': 'mark-docs-white.svg', 'compact-logo-spreadsheet.svg': 'mark-sheets-white.svg',  # rangli panelda oq belgi
+ 'compact-logo-presentation.svg': 'mark-slides-white.svg', 'compact-logo-drawing.svg': 'mark-slides-white.svg',
 }
 for dst, s in m.items():
     wr(os.path.join(img, dst), SVG[s]); print('logo', dst)
+for k in ('mark-docs.svg', 'mark-sheets.svg', 'mark-slides.svg'):
+    wr(os.path.join(C, 'ordo-' + k), SVG[k])  # rangli belgilar (kerak joylar uchun)
 for f in ['product-logo.svg', 'about-logo.svg', 'lokit-extra-img.svg', 'integrator-logo.svg']:
     for p in glob.glob(os.path.join(C, '**', f), recursive=True):
         wr(p, SVG['mark-suite.svg']); print('logo', p)
@@ -61,11 +63,12 @@ print('lugatlar:', os.listdir(d))
 # 5) ikonka fayli (Pillow bilan chiziladi)
 from PIL import Image, ImageDraw
 Z = 1024; im = Image.new('RGBA', (Z, Z), (0, 0, 0, 0)); g = ImageDraw.Draw(im)
-c = Z / 2; r = Z * 0.36; w = r * 0.32; L = r * 0.95; t = r * 0.32
+c = Z / 2; r = Z * 0.36; w = r * 0.32
 box = [c - r - w / 2, c - r - w / 2, c + r + w / 2, c + r + w / 2]
 g.arc(box, 90, 270, fill='#2563EB', width=int(w))
 g.arc(box, 270, 90, fill='#16A34A', width=int(w))
-g.rounded_rectangle([c - L / 2, c - t / 2, c + L / 2, c + t / 2], radius=t / 2, fill='#F59E0B')
+ri = Z * 0.15; wi = Z * 0.10  # ichki sariq halqa
+g.ellipse([c - ri - wi / 2, c - ri - wi / 2, c + ri + wi / 2, c + ri + wi / 2], outline='#F59E0B', width=int(wi))
 im = im.resize((256, 256), Image.LANCZOS)
 im.save(os.path.join(S, 'ordo.ico'), sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
 
@@ -75,7 +78,7 @@ LOADER = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width=
   '<g transform="translate(470 330)">'
   '<path d="M75 15 A60 60 0 0 0 75 135" fill="none" stroke="#2563EB" stroke-width="19"/>'
   '<path d="M75 15 A60 60 0 0 1 75 135" fill="none" stroke="#16A34A" stroke-width="19"/>'
-  '<rect x="46.5" y="65.5" width="57" height="19" rx="9.5" fill="#F59E0B"/>'
+  '<circle cx="75" cy="75" r="25" fill="none" stroke="#F59E0B" stroke-width="16.7"/>'
   '<text x="175" y="100" style="font-family:Segoe UI,Arial,sans-serif;font-weight:600;font-size:72px;fill:#1F2937">OrdoOffice</text></g>'
   '<g transform="translate(720 560)"><circle r="16" fill="none" stroke="#E5E7EB" stroke-width="4"/>'
   '<path d="M0 -16 A16 16 0 0 1 16 0" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round">'
@@ -85,8 +88,8 @@ sub(os.path.join(C, 'global.js'), [('background-color: #faf8fc;', 'background-co
 
 # 7) bosh oyna sarlavhasidagi oq logo
 WHITE = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">'
-  '<circle cx="50" cy="50" r="36" fill="none" stroke="#ffffff" stroke-width="11.5"/>'
-  '<rect x="32.9" y="44.24" width="34.2" height="11.52" rx="5.76" fill="#F59E0B"/></svg>')
+  '<rect x="0" y="0" width="100" height="100" rx="20" fill="#ffffff"/>'  # oq tagliq ichida rangli logo
+  '<g transform="translate(9 9) scale(0.82)">' + SVG['mark-suite.svg'].split('>', 1)[1].rsplit('</svg>', 1)[0] + '</g></svg>')
 wr(os.path.join(img, 'collabora-office-white.svg'), WHITE)
 
 # 8) bundle.js: Collabora slaydlarini o'chirish, faqat Hujjat va Jadval
@@ -106,6 +109,9 @@ body:not([data-doctype]) .backstage-view{--doc-type:37,99,235 !important}
 [data-theme='dark'] [data-doctype='text']{--doc-type:96,165,250}
 [data-theme='dark'] [data-doctype='spreadsheet']{--doc-type:74,222,128}
 #AIAssistant-tab-label,.AIAssistant-tab-label,[id^='AIAssistant']{display:none !important}
+[data-doctype='text'] #document-header .document-logo{background-image:url('images/compact-logo-text.svg') !important}
+[data-doctype='spreadsheet'] #document-header .document-logo{background-image:url('images/compact-logo-spreadsheet.svg') !important}
+[data-doctype='presentation'] #document-header .document-logo{background-image:url('images/compact-logo-presentation.svg') !important}
 """
 p = os.path.join(C, 'branding.css'); wr(p, rd(p) + ORDO_CSS); print('ordo css qoshildi')
 
