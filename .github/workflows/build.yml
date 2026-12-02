@@ -36,6 +36,12 @@ jobs:
           python -m pip install -q pillow
           python build/patch.py OrdoOffice
           python build/fileicons.py OrdoOffice/program
+      - name: Shablonlar (o'zbekcha namuna matni va ko'rinish rasmlari)
+        run: |
+          choco install libreoffice-fresh -y --no-progress > choco.log 2>&1 || tail -20 choco.log
+          SO="/c/Program Files/LibreOffice/program/soffice.exe"
+          ls -la "$SO" || true
+          python build/shablon.py OrdoOffice "$(cygpath -w "$SO")"
       - name: Exe nomi va ikonka
         run: |
           for i in 1 2 3 4 5; do
