@@ -1,0 +1,101 @@
+name: 4-manba-sinov (dvigatelni koddan qurish)
+
+on:
+  workflow_dispatch:
+    inputs:
+      daqiqa:
+        description: "make uchun vaqt chegarasi (daqiqa)"
+        default: "320"
+
+jobs:
+  dvigatel:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Muhit
+        run: |
+          git config --global core.autocrlf false
+          git config --global protocol.version 2
+          df -h /c /d 2>/dev/null || true
+          nproc
+          ls "/c/Program Files/Microsoft Visual Studio/" || true
+          ls /c/msys64/usr/bin/bash.exe
+
+      - name: Developer Mode (symlinklar uchun)
+        shell: pwsh
+        run: |
+          New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" -Force | Out-Null
+          New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" -Name "AllowDevelopmentWithoutDevLicense" -PropertyType DWord -Value 1 -Force | Out-Null
+
+      - name: Manba kod
+        run: |
+          time git clone -q --depth 1 https://github.com/CollaboraOnline/online.mirror /c/s
+          cd /c/s && git log -1 --format='%H %ci %s'
+
+      - name: Yordamchi vositalar (make, jom, pkgconf, Strawberry Perl)
+        run: |
+          mkdir -p ~/bin /c/x && cd /c/x
+          curl -sSfL -o make.exe https://gerrit.collaboraoffice.com/extern/make-4.4.1-msvc.exe
+          curl -sSfL -o pkgconf-2.4.3.exe https://gerrit.collaboraoffice.com/extern/pkgconf-2.4.3.exe
+          curl -sSfL -o jom.zip http://download.qt.io/official_releases/jom/jom_1_1_4.zip
+          curl -sSfL -o spp.zip https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54001_64bit_UCRT/strawberry-perl-5.40.0.1-64bit-portable.zip
+          sha256sum make.exe pkgconf-2.4.3.exe jom.zip spp.zip
+          cp make.exe ~/bin/make.exe; cp pkgconf-2.4.3.exe ~/bin/
+          unzip -q jom.zip -d jomu && cp jomu/jom.exe ~/bin/
+          unzip -q spp.zip -d /c/x/spp
+          export PATH="/c/x/spp/c/bin:/c/x/spp/perl/bin:$PATH"
+          cpanm -q Font::TTF
+          ls ~/bin
+
+      - name: MSYS2 paketlari
+        run: |
+          /c/msys64/usr/bin/bash.exe -lc 'pacman -Sy --noconfirm --needed autoconf automake libtool m4 make gcc bison flex gperf nasm zip unzip gettext gettext-devel patch pkgconf python python-lxml python-pip perl && python3 -m pip install --break-system-packages polib' > pacman.log 2>&1 || { tail -40 pacman.log; exit 1; }
+          tail -3 pacman.log
+
+      - name: Dvigatel - configure
+        run: |
+          export PATH="$HOME/bin:$PATH" MSYS=winsymlinks:nativestrict
+          cd /c/s/engine
+          cat > autogen.input <<'EOF'
+          --with-distro=CODAWindows
+          --host=x86_64-pc-cygwin
+          --with-external-tar=C:\x\tar
+          --with-strawberry-perl-portable=C:\x\spp
+          --disable-symbols
+          EOF
+          sed -i 's/^ *//' autogen.input
+          mkdir -p /c/x/tar
+          ./solenv/bin/run-msys2 ./autogen.sh > /c/x/autogen.log 2>&1 || { tail -80 /c/x/autogen.log; exit 1; }
+          tail -30 /c/x/autogen.log
+
+      - name: Dvigatel - make
+        run: |
+          export PATH="$HOME/bin:$PATH" MSYS=winsymlinks:nativestrict
+          cd /c/s/engine
+          T=$(( ${{ github.event.inputs.daqiqa || 320 }} * 60 ))
+          START=$(date +%s)
+          set +e
+          timeout $T make > /c/x/make.log 2>&1
+          RC=$?
+          set -e
+          echo "make natija kodi: $RC  vaqt: $(( ($(date +%s)-START)/60 )) daqiqa"
+          echo "RC=$RC" > /c/x/natija.txt
+          tail -60 /c/x/make.log
+          du -sh /c/s/engine/workdir /c/s/engine/instdir 2>/dev/null || true
+          df -h /c || true
+          ls /c/s/engine/instdir/program 2>/dev/null | head -50 || true
+
+      - name: Jurnallar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dvigatel-jurnal
+          path: |
+            C:\x\autogen.log
+            C:\x\make.log
+            C:\x\natija.txt
+            C:\s\engine\config.log
+          if-no-files-found: ignore
