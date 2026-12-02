@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "2.5"
+  #define APPVER "2.6"
 #endif
 
 [Setup]
@@ -59,6 +59,7 @@ Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\DefaultIcon"; ValueType:
 Root: HKCU; Subkey: "Software\Classes\OrdoOffice.Sheets\shell\open\command"; ValueType: string; ValueData: """{app}\program\OrdoOfficeStart.exe"" ""%1"""; Tasks: assoc
 ; Windows Default apps royxatida OrdoOffice chiqishi uchun
 Root: HKCU; Subkey: "Software\OrdoOffice"; Flags: uninsdeletekey; Tasks: assoc
+Root: HKCU; Subkey: "Software\Classes\Applications\OrdoOfficeStart.exe"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "OrdoOffice"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "OrdoOffice"; Tasks: assoc
 Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "OrdoDocs, OrdoSheets va OrdoSlides"; Tasks: assoc
 Root: HKCU; Subkey: "Software\OrdoOffice\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\program\OrdoOffice.exe,0"; Tasks: assoc
