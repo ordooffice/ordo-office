@@ -27,7 +27,7 @@ def big(w, h):
     m = mark(int(w * 0.62)); im.paste(m, ((w - m.width) // 2, int(h * 0.26)), m)
     f = font(int(w * 0.135)); t = 'OrdoOffice'
     tw = g.textlength(t, font=f); g.text(((w - tw) / 2, int(h * 0.26) + m.height + h * 0.04), t, font=f, fill='#1F2937')
-    f2 = font(int(w * 0.068), False); t2 = 'OrdoDocs · OrdoSheets'
+    f2 = font(int(w * 0.047), False); t2 = 'OrdoDocs · OrdoSheets · OrdoSlides'
     tw = g.textlength(t2, font=f2); g.text(((w - tw) / 2, int(h * 0.26) + m.height + h * 0.04 + w * 0.19), t2, font=f2, fill='#6B7280')
     return im
 def small(w, h):
