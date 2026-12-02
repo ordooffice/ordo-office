@@ -47,9 +47,22 @@ def tarjima(path):
 for f in sorted(glob.glob(os.path.join(T, 'files', 'text', '*.odt'))):
     print('shablon matni:', os.path.basename(f), tarjima(f))
 
+
+
+def nusxa():  # interfeys "cool/templates" dagi nusxadan foydalanadi: o'zgarishlarni u yerga ham ko'chiramiz
+    C = os.path.join(S, 'cool', 'templates')
+    if not os.path.isdir(C): return
+    n = 0
+    for sub in ('files', 'previews'):
+        for f in glob.glob(os.path.join(T, sub, '**', '*'), recursive=True):
+            if not os.path.isfile(f): continue
+            d = os.path.join(C, os.path.relpath(f, T))
+            if os.path.exists(d): shutil.copy(f, d); n += 1
+    print('cool/templates ga kochirildi:', n)
+
 # --- ko'rinish rasmlari ---
 if not SOFFICE or not os.path.exists(SOFFICE):
-    print('LibreOffice topilmadi: ko\'rinish rasmlari o\'zgarmadi'); sys.exit(0)
+    print('LibreOffice topilmadi: ko\'rinish rasmlari o\'zgarmadi'); nusxa(); sys.exit(0)
 from PIL import Image
 js = open(os.path.join(T, 'templates.js'), encoding='utf-8').read()
 pairs = re.findall(r'"path":\s*"templates/(files/[^"]+)".*?"preview":\s*"templates/(previews/[^"]+)"', js, re.S)
@@ -98,3 +111,4 @@ for src, prev in pairs:
     ok += 1; print('korinish rasmi:', prev, im.size)
 shutil.rmtree(tmp, ignore_errors=True)
 print('shablon rasmlari:', ok)
+nusxa()
