@@ -118,9 +118,12 @@ for exe in glob.glob(os.path.join(S, 'program', '*.exe')):
 
 # 11) havolalar (Collabora sayti o'rniga)
 p = os.path.join(C, 'branding.js'); t = rd(p)
-t = re.sub(r"var brandProductURL = [^;]*;", "var brandProductURL = 'https://github.com/ordooffice/ordo-office';", t)
-t = re.sub(r"var brandWebsiteURL = [^;]*;", "var brandWebsiteURL = '';", t)
+t = re.sub(r"var brandProductURL = [^;]*;", "var brandProductURL = 'https://www.ordooffice.uz';", t)
+t = re.sub(r"var brandWebsiteURL = [^;]*;", "var brandWebsiteURL = 'https://www.ordooffice.uz';", t)  # bosh oyna chap paneli va "Haqida" oynasida
 wr(p, t); print('havolalar')
+# sayt manzili "www." bilan ko'rinsin (Collabora uni olib tashlaydi)
+p = os.path.join(C, 'bundle.js'); t = rd(p); n = t.count('.hostname.replace(/^www\\./,"")')
+wr(p, t.replace('.hostname.replace(/^www\\./,"")', '.hostname')); print('www saqlandi:', n)
 
 # 12) o'zbek tili (lotin): build/uz.json -> cool/ordo-uz.js
 import json
@@ -172,7 +175,7 @@ HAMKOR_JS = r"""
   var L = [
     ['Telegram', 'https://t.me/thehisobchi', 'M21.5 4.2 2.9 11.4c-1 .4-1 1.5 0 1.8l4.6 1.4 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3.2-15.4c.2-.9-.7-1.6-1.6-1.4zM9.8 14.3l8.4-6.2-6.6 7.4-.3 3.3-1.5-4.5z'],
     ['Instagram', 'https://instagram.com/thehisobchi', 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z'],
-    ['thehisobchi.uz', 'https://thehisobchi.uz', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.6 15.6 0 0 0-1.3-3.9A8 8 0 0 1 18.9 8zM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h3c.3 1.4.8 2.7 1.3 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.9C8.9 5.3 8.4 6.6 8.1 8zM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9zm2.3-5.9H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.9c.5-1.2 1-2.5 1.3-3.9h3a8 8 0 0 1-4.3 3.9zm1.7-5.9a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z']
+    ['www.thehisobchi.uz', 'https://www.thehisobchi.uz', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.6 15.6 0 0 0-1.3-3.9A8 8 0 0 1 18.9 8zM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h3c.3 1.4.8 2.7 1.3 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.9C8.9 5.3 8.4 6.6 8.1 8zM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9zm2.3-5.9H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.9c.5-1.2 1-2.5 1.3-3.9h3a8 8 0 0 1-4.3 3.9zm1.7-5.9a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z']
   ];
   function och(url) { return function (e) { e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); }; }
   function havola(x) {
@@ -203,7 +206,7 @@ HAMKOR_JS = r"""
     var nav = document.querySelector('.main-nav'), ul = document.getElementById('userListHeader');
     if (!nav || !ul || ul.parentElement !== nav || nav.querySelector('.ordo-hamkor-yuqori')) return;
     var s = document.createElement('div'); s.className = 'ordo-hamkor-yuqori'; s.title = L[2][1];
-    s.innerHTML = '<span class="ordo-hy-yorliq">Hamkorimiz:</span><span class="ordo-hy-logo" role="img" aria-label="THE HISOBCHI"></span><span class="ordo-hy-sayt">thehisobchi.uz</span>';
+    s.innerHTML = '<span class="ordo-hy-yorliq">Hamkorimiz:</span><span class="ordo-hy-logo" role="img" aria-label="THE HISOBCHI"></span><span class="ordo-hy-sayt">www.thehisobchi.uz</span>';
     s.addEventListener('click', och(L[2][1]));
     nav.insertBefore(s, ul);
   }
@@ -242,4 +245,49 @@ HAMKOR_CSS = (
   '@media (max-width:1150px){.ordo-hamkor-yuqori{display:none}}\n')
 p = os.path.join(C, 'branding.css'); wr(p, rd(p) + HAMKOR_CSS)  # CSP ichki <style> ni to'sadi, shuning uchun alohida faylda
 p = os.path.join(C, 'branding.js'); wr(p, rd(p) + HAMKOR_JS); print('hamkor kartochkasi')
+# 16) yangilanishdan xabar berish: internet bo'lsa build/versiya.json tekshiriladi, yangi versiya bo'lsa bosh oynada xabar
+_iss = rd(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ordo.iss'))
+VER = re.search(r'#define APPVER "([^"]+)"', _iss).group(1)
+YANGI_JS = r"""
+/* OrdoOffice: yangilanish */
+(function () {
+  var V = '@VER@', U = 'https://raw.githubusercontent.com/ordooffice/ordo-office/main/build/versiya.json';
+  var info = null;
+  function solishtir(a, b) {
+    a = String(a).split('.'); b = String(b).split('.');
+    for (var i = 0; i < Math.max(a.length, b.length); i++) { var x = +a[i] || 0, y = +b[i] || 0; if (x !== y) return x - y; }
+    return 0;
+  }
+  function qoy() {
+    if (!info) return;
+    document.querySelectorAll('.backstage-sidebar').forEach(function (sb) {
+      if (sb.querySelector('.ordo-yangi')) return;
+      var d = document.createElement('div'); d.className = 'ordo-yangi';
+      d.innerHTML = '<div class="ordo-yangi-t">Yangi versiya mavjud</div><div class="ordo-yangi-v">OrdoOffice ' + info.versiya + '</div>';
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Yuklab oliş';
+      b.addEventListener('click', function (e) { e.preventDefault(); window.open(info.havola, '_blank'); });
+      d.appendChild(b);
+      sb.insertBefore(d, sb.querySelector('.ordo-hamkor'));
+    });
+  }
+  function tekshir() {
+    if (!window.fetch || navigator.onLine === false) return;
+    fetch(U + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.versiya && j.havola && solishtir(j.versiya, V) > 0) { info = j; qoy(); } })
+      .catch(function () {});
+  }
+  function boshla() { tekshir(); new MutationObserver(qoy).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boshla); else boshla();
+})();
+""".replace('@VER@', VER)
+YANGI_CSS = ('\n/* OrdoOffice: yangilanish */\n'
+  '.ordo-yangi{margin:0 10px 10px;padding:10px;border-radius:8px;background:#EFF6FF;border:1px solid #BFDBFE;text-align:center;font-size:12px;color:#1F2937}\n'
+  '.ordo-yangi-t{font-weight:700;color:#1D4ED8}\n'
+  '.ordo-yangi-v{margin:2px 0 8px;opacity:.8}\n'
+  '.ordo-yangi button{background:#2563EB;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-size:12px;cursor:pointer}\n'
+  '.ordo-yangi button:hover{background:#1D4ED8}\n'
+  '[data-theme=dark] .ordo-yangi{background:#1E293B;border-color:#334155;color:#E5E7EB}\n'
+  '[data-theme=dark] .ordo-yangi-t{color:#93C5FD}\n')
+p = os.path.join(C, 'branding.css'); wr(p, rd(p) + YANGI_CSS)
+p = os.path.join(C, 'branding.js'); wr(p, rd(p) + YANGI_JS); print('yangilanish tekshiruvi, versiya', VER)
 print('tayyor')
