@@ -2,8 +2,8 @@
 "calc": {
 "Page ": "Sahifa ",
 "_Explore the Format tab to customize your data with styles and formats.": "_Ma'lumotlaringizni uslub va formatlar bilan bezash uchun Format yorlig'ini ko'rib chiqing.",
-"_For Medium Stock use condition \"Values between: 20-80\" and style \"Medium Stock\".": "_O'rtacha qoldiq uchun \"Qiymatlar oralig'ida: 20-80\" shartini va \"Medium Stock\" uslubini tanlang.",
-"_For High Stock use condition \"Values greater than: 80\" and style \"High Stock\".": "_Ko'p qoldiq uchun \"Qiymat katta: 80\" shartini va \"High Stock\" uslubini tanlang.",
+"_For Medium Stock use condition \"Values between: 20-80\" and style \"Medium Stock\".": "_O'rtacha qoldiq uchun \"Qiymatlar oralig'ida: 20-80\" shartini va \"O'rtacha qoldiq\" uslubini tanlang.",
+"_For High Stock use condition \"Values greater than: 80\" and style \"High Stock\".": "_Ko'p qoldiq uchun \"Qiymat katta: 80\" shartini va \"Ko'p qoldiq\" uslubini tanlang.",
 "_Use Standard or Advanced Filter to narrow down your data more precisely": "_Ma'lumotlarni aniqroq saralash uchun Oddiy yoki Kengaytirilgan filtrdan foydalaning",
 "_Share a direct link with people who already have access to the document for quick and easy access.": "_Hujjatga kirish huquqi bor kishilarga tez va oson ochishlari uchun to'g'ridan-to'g'ri havolani yuboring.",
 "_Next Chapter: ✚": "_Keyingi bo'lim: ✚",
