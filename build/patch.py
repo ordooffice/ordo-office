@@ -92,13 +92,22 @@ WHITE = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1
   '<g transform="translate(9 9) scale(0.82)">' + SVG['mark-suite.svg'].split('>', 1)[1].rsplit('</svg>', 1)[0] + '</g></svg>')
 wr(os.path.join(img, 'collabora-office-white.svg'), WHITE)
 
-# 8) bundle.js: Collabora slaydlarini o'chirish, faqat Hujjat va Jadval
+# 8) bundle.js: Collabora slaydlarini o'chirish; Hujjat, Jadval va Taqdimot (Chizma yashiriladi)
 sub(os.path.join(C, 'bundle.js'), [
  ('shouldWelcomeWithSlideshow:function(){if(!r.mode.isCODesktop())return!1;', 'shouldWelcomeWithSlideshow:function(){return!1;if(!r.mode.isCODesktop())return!1;'),
- (',this.getBlankTemplate("impress"),this.getBlankTemplate("draw")]', ']'),
- ('getNewViewBlankTemplates(){return["writer","calc","i\\\nmpress","draw"]', 'getNewViewBlankTemplates(){return["writer","calc"]'),
  ('r.coolParams.get("startreadonly")==="true"', '!1'),  # mavjud fayllar (docx, xlsx...) darhol tahrirlash rejimida ochilsin
 ])
+def fz(lit):  # bundle.js qatorlari istalgan joyda bo'linishi mumkin: har belgidan keyin ixtiyoriy "\<yangi qator>" yoki yangi qator
+    return ''.join(re.escape(ch) + r'(?:\\?\n)?' for ch in lit)
+p = os.path.join(C, 'bundle.js'); t = rd(p)
+for a, b in [
+    (fz(',this.getBlankTemplate("impress"),this.getBlankTemplate("draw")]'), ',this.getBlankTemplate("impress")]'),  # bosh oyna: Bo'sh taqdimot
+    (fz('getNewViewBlankTemplates(){return["writer","calc","impress","draw"]'), 'getNewViewBlankTemplates(){return["writer","calc","impress"]'),  # "Yangi" bo'limi
+    (fz('...["writer","calc","impress","draw"].map('), '...["writer","calc","impress"].map('),  # andoza filtri: Chizma tugmasi yo'q
+    (r'return (\w)\.filter\((\w)=>\(this\.templateFilter==="all"', r'return \1.filter(\2=>\2.type!=="draw"&&(this.templateFilter==="all"'),  # chizma andozalari ko'rinmasin
+]:
+    t, n = re.subn(a, b, t); print('slides:', n, b[:40])
+wr(p, t)
 
 # 9) Ordo ranglari va yashiriladigan qismlar
 ORDO_CSS = """
@@ -108,6 +117,8 @@ body:not([data-doctype]) .backstage-view{--doc-type:37,99,235 !important}
 [data-doctype='spreadsheet']{--doc-type:22,163,74}
 [data-theme='dark'] [data-doctype='text']{--doc-type:96,165,250}
 [data-theme='dark'] [data-doctype='spreadsheet']{--doc-type:74,222,128}
+[data-doctype='presentation']{--doc-type:217,119,6}
+[data-theme='dark'] [data-doctype='presentation']{--doc-type:251,191,36}
 #AIAssistant-tab-label,.AIAssistant-tab-label,[id^='AIAssistant']{display:none !important}
 [data-doctype='text'] #document-header .document-logo{background-image:url('images/compact-logo-text.svg') !important}
 [data-doctype='spreadsheet'] #document-header .document-logo{background-image:url('images/compact-logo-spreadsheet.svg') !important}
@@ -134,6 +145,7 @@ wr(p, t.replace('.hostname.replace(/^www\\./,"")', '.hostname')); print('www saq
 # 12) o'zbek tili (lotin): build/uz.json -> cool/ordo-uz.js
 import json
 UZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uz.json'), encoding='utf-8'))
+UZ.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uz_slides.json'), encoding='utf-8')))  # OrdoSlides satrlari
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import newalpha
 UZ = {k: newalpha.conv(v, k) for k, v in UZ.items()}  # yangi alifbo
@@ -214,7 +226,7 @@ HAMKOR_JS = r"""
     var logo = d.querySelector('#product-logo'), nom = d.querySelector('#product-name');
     if (logo) head.insertBefore(logo, head.firstChild);
     var sub = document.createElement('div'); sub.className = 'ordo-about-sub';
-    sub.textContent = 'OrdoDocs \u00b7 OrdoSheets \u2014 versiya ' + VER;
+    sub.textContent = 'OrdoDocs \u00b7 OrdoSheets \u00b7 OrdoSlides \u2014 versiya ' + VER;
     if (nom) nom.after(sub); else head.appendChild(sub);
     var sayt = document.createElement('a'); sayt.className = 'ordo-about-sayt'; sayt.href = L[3][1]; sayt.textContent = L[3][0];
     sayt.addEventListener('click', och(L[3][1])); sub.after(sayt);
