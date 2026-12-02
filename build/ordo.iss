@@ -1,6 +1,6 @@
 ; OrdoOffice o'rnatuvchisi (Inno Setup 6)
 #ifndef APPVER
-  #define APPVER "1.8"
+  #define APPVER "1.9"
 #endif
 
 [Setup]
@@ -9,7 +9,9 @@ AppName=OrdoOffice
 AppVersion={#APPVER}
 AppVerName=OrdoOffice {#APPVER}
 AppPublisher=Ordo
-AppPublisherURL=https://github.com/ordooffice/ordo-office
+AppPublisherURL=https://www.ordooffice.uz
+AppSupportURL=https://www.ordooffice.uz
+AppUpdatesURL=https://www.ordooffice.uz
 DefaultDirName={localappdata}\Programs\OrdoOffice
 DefaultGroupName=OrdoOffice
 DisableProgramGroupPage=yes
@@ -116,7 +118,7 @@ end;
 procedure HamkorClick(Sender: TObject);
 var E: Integer;
 begin
-  ShellExec('open', 'https://thehisobchi.uz', '', '', SW_SHOWNORMAL, ewNoWait, E);
+  ShellExec('open', 'https://www.thehisobchi.uz', '', '', SW_SHOWNORMAL, ewNoWait, E);
 end;
 
 var HamkorY: Integer;
@@ -154,7 +156,7 @@ begin
   L3.Left := TX; L3.Top := ScaleY(21);
   L4 := TNewStaticText.Create(WizardForm);
   L4.Parent := P;
-  L4.Caption := 'thehisobchi.uz';
+  L4.Caption := 'www.thehisobchi.uz';
   L4.Font.Style := [fsUnderline];
   L4.Font.Color := $306A69;
   L4.Cursor := crHand;
@@ -162,9 +164,34 @@ begin
   L4.Left := TX; L4.Top := ScaleY(38);
 end;
 
+procedure OrdoSaytClick(Sender: TObject);
+var E: Integer;
+begin
+  ShellExec('open', 'https://www.ordooffice.uz', '', '', SW_SHOWNORMAL, ewNoWait, E);
+end;
+
 procedure InitializeWizard;
+var S1, S2: TNewStaticText;
 begin
   ExtractTemporaryFile('hisobchi.bmp');
+  // vazifalar sahifasining pastida: dastur sayti
+  S1 := TNewStaticText.Create(WizardForm);
+  S1.Parent := WizardForm.SelectTasksPage;
+  S1.Caption := CustomMessage('SiteLabel') + ' ';
+  S1.Font.Color := clGray;
+  S1.Left := WizardForm.TasksList.Left;
+  S1.Top := WizardForm.SelectTasksPage.Height - ScaleY(22);
+  S2 := TNewStaticText.Create(WizardForm);
+  S2.Parent := WizardForm.SelectTasksPage;
+  S2.Caption := 'www.ordooffice.uz';
+  S2.Font.Style := [fsUnderline];
+  S2.Font.Color := $EB6325;
+  S2.Cursor := crHand;
+  S2.OnClick := @OrdoSaytClick;
+  S2.Left := S1.Left + S1.Width;
+  S2.Top := S1.Top;
+  if WizardForm.TasksList.Top + WizardForm.TasksList.Height > S1.Top - ScaleY(6) then
+    WizardForm.TasksList.Height := S1.Top - ScaleY(6) - WizardForm.TasksList.Top;
   // oxirgi sahifa
   HamkorY := WizardForm.FinishedPage.Height - ScaleY(70);
   HamkorPanel(WizardForm.FinishedPage, WizardForm.FinishedLabel.Left, HamkorY, WizardForm.FinishedLabel.Width);
@@ -178,4 +205,26 @@ procedure CurPageChanged(CurPageID: Integer);
 begin
   if (CurPageID = wpFinished) and (WizardForm.RunList.Top + WizardForm.RunList.Height > HamkorY) then
     WizardForm.RunList.Height := HamkorY - WizardForm.RunList.Top - ScaleY(6);
+end;
+
+// O'chirish: Windows'ning ruscha "Da/Net" oynasi o'rniga o'zbekcha tasdiq.
+// O'rnatishdan keyin o'chirish buyrug'iga /SILENT /ORDOSORA qo'shiladi, tasdiqni o'zimiz so'raymiz.
+procedure CurStepChanged(CurStep: TSetupStep);
+var K, U: String;
+begin
+  if CurStep = ssPostInstall then
+  begin
+    K := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{70C6A8D1-2B36-4587-AC7D-22C2676613ED}_is1';
+    if RegQueryStringValue(HKCU, K, 'UninstallString', U) and (Pos('/ORDOSORA', U) = 0) then
+      RegWriteStringValue(HKCU, K, 'UninstallString', U + ' /SILENT /ORDOSORA');
+  end;
+end;
+
+function InitializeUninstall: Boolean;
+begin
+  Result := True;
+  if Pos('/ORDOSORA', Uppercase(GetCmdTail)) > 0 then
+    Result := TaskDialogMsgBox(CustomMessage('UnAsk'),
+      CustomMessage('UnText1') + #13#10#13#10 + CustomMessage('UnText2'),
+      mbConfirmation, MB_YESNO, [CustomMessage('UnYes'), CustomMessage('UnNo')], 0) = IDYES;
 end;
