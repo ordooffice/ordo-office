@@ -4,12 +4,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import newalpha
 CUSTOM = '''
 DesktopIcon=Iş stolida yorliq yaratiş
-Associate=Hujjatlarni (.odt, .docx, .ods, .xlsx …) "Bilan oçiş" röyxatiga qöşiş
+Associate=Hujjatlarni (.docx, .xlsx, .pptx …) "Bilan oçiş" röyxatiga qöşiş
 Extra=Qöşimça:
 Launch=OrdoOffice'ni işga tuşiriş
 DotNet=.NET 8 Desktop Runtime örnatilmoqda (Windows ruxsat sörasa, "Да" ni bosing)…
 DocsName=OrdoDocs hujjati
 SheetsName=OrdoSheets jadvali
+SlidesName=OrdoSlides taqdimoti
 ExitAsk=Örnatişdan çiqilsinmi?
 ExitText1=Örnatiş tugallanmadi. Hozir çiqsangiz, dastur örnatilmaydi.
 ExitText2=Örnatişni boşqa vaqtda yana işga tuşirişingiz mumkin.
