@@ -14,11 +14,40 @@ def wr(p, t): open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='
 
 # 1) interfeysdagi Collabora havolalari (yordam, yangiliklar, forum, xato yuborish) -> OrdoOffice sayti
 URL = re.compile(r'https?://[^"\'\s<>)\\`]*collabora[^"\'\s<>)\\`]*', re.I)
+_c = r'(?:\\\r?\n)?'
+BOL = re.compile('h' + _c + 't' + _c + 't' + _c + 'p' + _c + 's?' + _c + ':' + _c + '/' + _c + '/' + r'(?:[^"\'\s<>)\\`]|\\\r?\n)+')
 n = 0
 for p in glob.glob(os.path.join(C, '*.js')) + glob.glob(os.path.join(C, '*.html')):
-    t = rd(p); t2, k = URL.subn(SAYT, t)
-    if k: wr(p, t2); n += k
+    t0 = t = rd(p)
+    # satr davomi (\\ + yangi qator) bilan bo'lingan havolalar: JS satrida bu belgi hech narsa bermaydi
+    def bol(m):
+        u = m.group(0).replace('\\\r\n', '').replace('\\\n', '')
+        return SAYT if 'collabora' in u.lower() else m.group(0)
+    t, kb = BOL.subn(bol, t)
+    t2, k = URL.subn(SAYT, t)
+    if t2 != t0: wr(p, t2); n += k + (1 if t != t0 else 0)
 print('havolalar almashtirildi:', n)
+
+# 1b) interfeys matnlarida (barcha tillar tarjimalari, sarlavhalar) "Collabora ..." nomi -> OrdoOffice
+#     (mualliflik izohlari - Copyright/SPDX qatorlari - MPL talabi bo'yicha o'zgarmaydi)
+def _ib(s):
+    q = ''
+    for ch in s:
+        q += (r'[ \xa0]' if ch == ' ' else re.escape(ch)) + r'(?:\\\r?\n)?'
+    return q
+NOM = re.compile('|'.join(_ib(s) for s in ['Collabora Online Development Edition', 'Collabora Productivity Limited',
+      'Collabora Online', 'Collabora Office']) + '|' + _ib('Collabora') + r'(?!(?:\\\r?\n)?t)')
+nn = 0
+for p in glob.glob(os.path.join(C, '*.js')) + glob.glob(os.path.join(C, '*.html')):
+    t = rd(p)
+    def nom(m):
+        a = t.rfind('\n', 0, m.start()) + 1; b = t.find('\n', m.end())
+        line = t[a:b if b >= 0 else len(t)]
+        if 'Copyright' in line or 'SPDX' in line: return m.group(0)
+        return 'OrdoOffice'
+    t2, k = NOM.subn(nom, t)
+    if t2 != t: wr(p, t2); nn += k
+print('interfeysdagi Collabora nomlari almashtirildi:', nn)
 
 # 2) o'zbekcha tarjimalarda qolgan nom (masalan "... Collabora Online ...") -> OrdoOffice
 p = os.path.join(C, 'ordo-uz.js')
@@ -54,6 +83,14 @@ shutil.rmtree(os.path.join(S, 'sbom'), ignore_errors=True)
 p = os.path.join(S, 'program', 'version.ini')
 if os.path.exists(p):
     t = rd(p); wr(p, re.sub(r'(?m)^Vendor=.*$', 'Vendor=OrdoOffice', t)); print('version.ini: Vendor=OrdoOffice')
+
+# mahsulot nomi (dialoglardagi %PRODUCTNAME, saqlangan hujjat "generator" yozuvi) va ishlab chiqaruvchi
+p = os.path.join(S, 'share', 'registry', 'main.xcd')
+if os.path.exists(p):
+    t = rd(p)
+    t = t.replace('<prop oor:name="ooName"><value>Collabora Office</value></prop>', '<prop oor:name="ooName"><value>OrdoOffice</value></prop>')
+    t = t.replace('<prop oor:name="ooVendor"><value>Collabora Productivity Limited</value></prop>', '<prop oor:name="ooVendor"><value>Ordo</value></prop>')
+    wr(p, t); print('main.xcd: ooName/ooVendor ->', 'Collabora' not in t and 'tozalandi' or 'QOLDI')
 
 # 5) exe ichidagi yozuvlar (uzunligi aynan bir xil qoldiriladi)
 def pad(new, old): return new + ' ' * (len(old) - len(new))
