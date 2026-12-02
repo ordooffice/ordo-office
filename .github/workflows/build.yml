@@ -42,6 +42,7 @@ jobs:
           SO="/c/Program Files/LibreOffice/program/soffice.exe"
           ls -la "$SO" || true
           python build/shablon.py OrdoOffice "$(cygpath -w "$SO")"
+          python build/qollanma.py OrdoOffice "$(cygpath -w "$SO")"
       - name: Exe nomi va ikonka
         run: |
           for i in 1 2 3 4 5; do
