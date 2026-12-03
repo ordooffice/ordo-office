@@ -35,8 +35,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: C:\ordo
-          key: dvigatel-v1-${{ github.run_id }}
-          restore-keys: dvigatel-v1-
+          key: dvigatel-v2-${{ github.run_id }}
+          restore-keys: dvigatel-v2-
 
       - name: Manba kod
         run: |
@@ -81,7 +81,7 @@ jobs:
           --with-external-tar=C:\tools\tar
           --with-strawberry-perl-portable=C:\tools\spp
           --disable-symbols
-          --with-vendor=Ordo
+          --with-vendor=THE HISOBCHI
           EOF
           sed -i 's/^ *//' autogen.input
           mkdir -p /c/tools/tar
@@ -121,7 +121,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: C:\ordo
-          key: dvigatel-v1-${{ github.run_id }}
+          key: dvigatel-v2-${{ github.run_id }}
 
       - name: Ilova - OrdoOffice (online + Windows ilova)
         id: ilova
