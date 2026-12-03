@@ -70,9 +70,11 @@ jobs:
           EOF
           sed -i 's/^ *//' autogen.input
           mkdir -p /c/x/tar
-          export NASM=C:/x/nasm-2.16.03/nasm.exe
           ./solenv/bin/run-msys2 ./autogen.sh > /c/x/autogen.log 2>&1 || { tail -80 /c/x/autogen.log; exit 1; }
           tail -30 /c/x/autogen.log
+          # libjpeg-turbo ni SIMD siz quramiz (nasm yo'l muammosi): NASM bo'sh bo'lsa assembler ishlatilmaydi
+          sed -i 's/^export NASM=.*/export NASM=/' config_host.mk
+          grep -n "^export NASM" config_host.mk || true
 
       - name: Dvigatel - make
         run: |
