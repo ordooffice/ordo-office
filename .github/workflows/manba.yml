@@ -75,6 +75,9 @@ jobs:
           # libjpeg-turbo ni SIMD siz quramiz (nasm yo'l muammosi): NASM bo'sh bo'lsa assembler ishlatilmaydi
           sed -i 's/^export NASM=.*/export NASM=/' config_host.mk
           grep -n "^export NASM" config_host.mk || true
+          # MSVC da HIDDEN aniqlanmagan (jpeg_nbits.c xatosi) - bo'sh qilib aniqlaymiz
+          printf '\n#ifndef HIDDEN\n#define HIDDEN\n#endif\n' >> external/libjpeg-turbo/jconfigint.h
+          tail -4 external/libjpeg-turbo/jconfigint.h
 
       - name: Dvigatel - make
         run: |
