@@ -46,6 +46,8 @@ jobs:
           cp make.exe ~/bin/make.exe; cp pkgconf-2.4.3.exe ~/bin/
           unzip -q jom.zip -d jomu && cp jomu/jom.exe ~/bin/
           unzip -q spp.zip -d /c/x/spp
+          curl -sSfL -o nasm.zip https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/win64/nasm-2.16.03-win64.zip
+          unzip -q nasm.zip -d /c/x && ls /c/x/nasm-2.16.03/nasm.exe && /c/x/nasm-2.16.03/nasm.exe -v
           export PATH="/c/x/spp/c/bin:/c/x/spp/perl/bin:$PATH"
           cpanm -q Font::TTF
           ls ~/bin
@@ -68,6 +70,7 @@ jobs:
           EOF
           sed -i 's/^ *//' autogen.input
           mkdir -p /c/x/tar
+          export NASM=C:/x/nasm-2.16.03/nasm.exe
           ./solenv/bin/run-msys2 ./autogen.sh > /c/x/autogen.log 2>&1 || { tail -80 /c/x/autogen.log; exit 1; }
           tail -30 /c/x/autogen.log
 
@@ -84,7 +87,7 @@ jobs:
           echo "make natija kodi: $RC  vaqt: $(( ($(date +%s)-START)/60 )) daqiqa"
           echo "RC=$RC" > /c/x/natija.txt
           echo "===== XATOLAR ====="
-          grep -n -i -E "error|failed|\*\*\*|fatal|cannot|No rule" /c/x/make.log | grep -v -i "werror\|error\.c\|errors\.c\|_error\|error_" | head -120 || true
+          grep -n -i -E "error|failed|\*\*\*|fatal|cannot|No rule" /c/x/make.log | grep -v -i "werror\|error\.c\|errors\.c\|_error\|error_" | grep -v fetch_dir | cut -c1-400 | head -120 || true
           echo "===== OXIRI ====="
           tail -40 /c/x/make.log
           du -sh /c/s/engine/workdir /c/s/engine/instdir 2>/dev/null || true
