@@ -83,7 +83,10 @@ jobs:
           set -e
           echo "make natija kodi: $RC  vaqt: $(( ($(date +%s)-START)/60 )) daqiqa"
           echo "RC=$RC" > /c/x/natija.txt
-          tail -60 /c/x/make.log
+          echo "===== XATOLAR ====="
+          grep -n -i -E "error|failed|\*\*\*|fatal|cannot|No rule" /c/x/make.log | grep -v -i "werror\|error\.c\|errors\.c\|_error\|error_" | head -120 || true
+          echo "===== OXIRI ====="
+          tail -40 /c/x/make.log
           du -sh /c/s/engine/workdir /c/s/engine/instdir 2>/dev/null || true
           df -h /c || true
           ls /c/s/engine/instdir/program 2>/dev/null | head -50 || true
