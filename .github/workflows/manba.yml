@@ -32,12 +32,12 @@ jobs:
 
       - name: Manba kod
         run: |
-          time git clone -q --depth 1 https://github.com/CollaboraOnline/online.mirror /c/s
-          cd /c/s && git log -1 --format='%H %ci %s'
+          time git clone -q --depth 1 https://github.com/CollaboraOnline/online.mirror /c/ordo
+          cd /c/ordo && git log -1 --format='%H %ci %s'
 
       - name: Yordamchi vositalar (make, jom, pkgconf, Strawberry Perl)
         run: |
-          mkdir -p ~/bin /c/x && cd /c/x
+          mkdir -p ~/bin /c/tools && cd /c/tools
           curl -sSfL -o make.exe https://gerrit.collaboraoffice.com/extern/make-4.4.1-msvc.exe
           curl -sSfL -o pkgconf-2.4.3.exe https://gerrit.collaboraoffice.com/extern/pkgconf-2.4.3.exe
           curl -sSfL -o jom.zip http://download.qt.io/official_releases/jom/jom_1_1_4.zip
@@ -45,10 +45,10 @@ jobs:
           sha256sum make.exe pkgconf-2.4.3.exe jom.zip spp.zip
           cp make.exe ~/bin/make.exe; cp pkgconf-2.4.3.exe ~/bin/
           unzip -q jom.zip -d jomu && cp jomu/jom.exe ~/bin/
-          unzip -q spp.zip -d /c/x/spp
+          unzip -q spp.zip -d /c/tools/spp
           curl -sSfL -o nasm.zip https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/win64/nasm-2.16.03-win64.zip
-          unzip -q nasm.zip -d /c/x && ls /c/x/nasm-2.16.03/nasm.exe && /c/x/nasm-2.16.03/nasm.exe -v
-          export PATH="/c/x/spp/c/bin:/c/x/spp/perl/bin:$PATH"
+          unzip -q nasm.zip -d /c/tools && ls /c/tools/nasm-2.16.03/nasm.exe && /c/tools/nasm-2.16.03/nasm.exe -v
+          export PATH="/c/tools/spp/c/bin:/c/tools/spp/perl/bin:$PATH"
           cpanm -q Font::TTF
           ls ~/bin
 
@@ -60,18 +60,18 @@ jobs:
       - name: Dvigatel - configure
         run: |
           export PATH="$HOME/bin:$PATH" MSYS=winsymlinks:nativestrict
-          cd /c/s/engine
+          cd /c/ordo/engine
           cat > autogen.input <<'EOF'
           --with-distro=CODAWindows
           --host=x86_64-pc-cygwin
-          --with-external-tar=C:\x\tar
-          --with-strawberry-perl-portable=C:\x\spp
+          --with-external-tar=C:\tools\tar
+          --with-strawberry-perl-portable=C:\tools\spp
           --disable-symbols
           EOF
           sed -i 's/^ *//' autogen.input
-          mkdir -p /c/x/tar
-          ./solenv/bin/run-msys2 ./autogen.sh > /c/x/autogen.log 2>&1 || { tail -80 /c/x/autogen.log; exit 1; }
-          tail -30 /c/x/autogen.log
+          mkdir -p /c/tools/tar
+          ./solenv/bin/run-msys2 ./autogen.sh > /c/tools/autogen.log 2>&1 || { tail -80 /c/tools/autogen.log; exit 1; }
+          tail -30 /c/tools/autogen.log
           # libjpeg-turbo ni SIMD siz quramiz (nasm yo'l muammosi): NASM bo'sh bo'lsa assembler ishlatilmaydi
           sed -i 's/^export NASM=.*/export NASM=/' config_host.mk
           grep -n "^export NASM" config_host.mk || true
@@ -82,22 +82,22 @@ jobs:
       - name: Dvigatel - make
         run: |
           export PATH="$HOME/bin:$PATH" MSYS=winsymlinks:nativestrict
-          cd /c/s/engine
+          cd /c/ordo/engine
           T=$(( ${{ github.event.inputs.daqiqa || 320 }} * 60 ))
           START=$(date +%s)
           set +e
-          timeout $T make > /c/x/make.log 2>&1
+          timeout $T make -k > /c/tools/make.log 2>&1
           RC=$?
           set -e
           echo "make natija kodi: $RC  vaqt: $(( ($(date +%s)-START)/60 )) daqiqa"
-          echo "RC=$RC" > /c/x/natija.txt
+          echo "RC=$RC" > /c/tools/natija.txt
           echo "===== XATOLAR ====="
-          grep -n -i -E "error|failed|\*\*\*|fatal|cannot|No rule" /c/x/make.log | grep -v -i "werror\|error\.c\|errors\.c\|_error\|error_" | grep -v fetch_dir | cut -c1-400 | head -120 || true
+          grep -n -i -E "error|failed|\*\*\*|fatal|cannot|No rule" /c/tools/make.log | grep -v -i "werror\|error\.c\|errors\.c\|_error\|error_" | grep -v fetch_dir | grep -v -E "new (fatals|errors)|\.suppr|\[build " | cut -c1-400 | head -120 || true
           echo "===== OXIRI ====="
-          tail -40 /c/x/make.log
-          du -sh /c/s/engine/workdir /c/s/engine/instdir 2>/dev/null || true
+          tail -40 /c/tools/make.log
+          du -sh /c/ordo/engine/workdir /c/ordo/engine/instdir 2>/dev/null || true
           df -h /c || true
-          ls /c/s/engine/instdir/program 2>/dev/null | head -50 || true
+          ls /c/ordo/engine/instdir/program 2>/dev/null | head -50 || true
 
       - name: Jurnallar
         if: always()
@@ -105,8 +105,8 @@ jobs:
         with:
           name: dvigatel-jurnal
           path: |
-            C:\x\autogen.log
-            C:\x\make.log
-            C:\x\natija.txt
-            C:\s\engine\config.log
+            C:\tools\autogen.log
+            C:\tools\make.log
+            C:\tools\natija.txt
+            C:\ordo\engine\config.log
           if-no-files-found: ignore
