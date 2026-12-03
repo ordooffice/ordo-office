@@ -10,7 +10,7 @@ on:
 jobs:
   dvigatel:
     runs-on: windows-2025-vs2026
-    timeout-minutes: 355
+    timeout-minutes: 360
     defaults:
       run:
         shell: bash
@@ -30,9 +30,22 @@ jobs:
           New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" -Force | Out-Null
           New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" -Name "AllowDevelopmentWithoutDevLicense" -PropertyType DWord -Value 1 -Force | Out-Null
 
+      - name: Kesh - oldingi yig'ilgan dvigatelni tiklash
+        id: kesh
+        uses: actions/cache/restore@v4
+        with:
+          path: C:\ordo
+          key: dvigatel-v1-${{ github.run_id }}
+          restore-keys: dvigatel-v1-
+
       - name: Manba kod
         run: |
-          time git clone -q --depth 1 https://github.com/CollaboraOnline/online.mirror /c/ordo
+          if [ -z "${{ steps.kesh.outputs.cache-matched-key }}" ]; then
+            time git clone -q --depth 1 https://github.com/CollaboraOnline/online.mirror /c/ordo
+          else
+            echo "Keshdan tiklandi: ${{ steps.kesh.outputs.cache-matched-key }}"
+            du -sh /c/ordo || true
+          fi
           cd /c/ordo && git log -1 --format='%H %ci %s'
 
       - name: Yordamchi vositalar (make, jom, pkgconf, Strawberry Perl)
@@ -58,6 +71,7 @@ jobs:
           tail -3 pacman.log
 
       - name: Dvigatel - configure
+        if: steps.kesh.outputs.cache-matched-key == ''
         run: |
           export PATH="$HOME/bin:$PATH" MSYS=winsymlinks:nativestrict
           cd /c/ordo/engine
@@ -67,6 +81,7 @@ jobs:
           --with-external-tar=C:\tools\tar
           --with-strawberry-perl-portable=C:\tools\spp
           --disable-symbols
+          --with-vendor=Ordo
           EOF
           sed -i 's/^ *//' autogen.input
           mkdir -p /c/tools/tar
@@ -80,6 +95,7 @@ jobs:
           tail -4 external/libjpeg-turbo/jconfigint.h
 
       - name: Dvigatel - make
+        id: make
         run: |
           export PATH="$HOME/bin:$PATH" MSYS=winsymlinks:nativestrict
           cd /c/ordo/engine
@@ -91,6 +107,7 @@ jobs:
           set -e
           echo "make natija kodi: $RC  vaqt: $(( ($(date +%s)-START)/60 )) daqiqa"
           echo "RC=$RC" > /c/tools/natija.txt
+          echo "rc=$RC" >> $GITHUB_OUTPUT
           echo "===== XATOLAR ====="
           grep -n -i -E "error|failed|\*\*\*|fatal|cannot|No rule" /c/tools/make.log | grep -v -i "werror\|error\.c\|errors\.c\|_error\|error_" | grep -v fetch_dir | grep -v -E "new (fatals|errors)|\.suppr|\[build " | cut -c1-400 | head -120 || true
           echo "===== OXIRI ====="
@@ -98,6 +115,40 @@ jobs:
           du -sh /c/ordo/engine/workdir /c/ordo/engine/instdir 2>/dev/null || true
           df -h /c || true
           ls /c/ordo/engine/instdir/program 2>/dev/null | head -50 || true
+
+      - name: Kesh - yig'ilgan dvigatelni saqlash
+        if: steps.make.outputs.rc == '0' && steps.kesh.outputs.cache-matched-key == ''
+        uses: actions/cache/save@v4
+        with:
+          path: C:\ordo
+          key: dvigatel-v1-${{ github.run_id }}
+
+      - name: Ilova - OrdoOffice (online + Windows ilova)
+        id: ilova
+        if: steps.make.outputs.rc == '0' && steps.kesh.outputs.cache-matched-key != ''
+        run: |
+          export PATH="$HOME/bin:$PATH" MSYS=winsymlinks:nativestrict
+          cd /c/ordo
+          ./engine/solenv/bin/run-msys2 ./autogen.sh > /c/tools/online-autogen.log 2>&1 || { tail -60 /c/tools/online-autogen.log; exit 1; }
+          ./engine/solenv/bin/run-msys2 ./configure --enable-windowsapp --with-app-name='OrdoOffice' --with-vendor='Ordo' --with-lo-builddir='/c/ordo/engine' --with-lo-path='C:\ordo\engine\instdir' --with-info-url=https://ordooffice.github.io/ordo-office/ > /c/tools/online-configure.log 2>&1 || { tail -80 /c/tools/online-configure.log; exit 1; }
+          tail -15 /c/tools/online-configure.log
+          ./engine/solenv/bin/run-msys2 make -C browser > /c/tools/browser.log 2>&1 || { tail -80 /c/tools/browser.log; exit 1; }
+          tail -10 /c/tools/browser.log
+          MSB=$("/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe" -latest -find 'MSBuild/**/Bin/MSBuild.exe' | head -1)
+          echo "MSBuild: $MSB"
+          "$MSB" -restore -nologo -m -p:Configuration=Release -p:Platform=x64 windows/coda/CODA.sln > /c/tools/msbuild.log 2>&1 || { grep -i -E "error" /c/tools/msbuild.log | head -60; tail -40 /c/tools/msbuild.log; exit 1; }
+          tail -15 /c/tools/msbuild.log
+          ls windows/coda/x64/Release/program | head -40
+          cd windows/coda/x64/Release && 7z a -mx=5 /c/tools/OrdoOffice-sinov.7z program > /c/tools/7z.log && ls -la /c/tools/OrdoOffice-sinov.7z
+
+      - name: Ilova arxivi
+        if: steps.ilova.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrdoOffice-sinov
+          path: C:\tools\OrdoOffice-sinov.7z
+          compression-level: 0
+          retention-days: 30
 
       - name: Jurnallar
         if: always()
@@ -108,5 +159,9 @@ jobs:
             C:\tools\autogen.log
             C:\tools\make.log
             C:\tools\natija.txt
+            C:\tools\online-autogen.log
+            C:\tools\online-configure.log
+            C:\tools\browser.log
+            C:\tools\msbuild.log
             C:\ordo\engine\config.log
           if-no-files-found: ignore
