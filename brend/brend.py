@@ -94,14 +94,35 @@ USLUB = r'''
 body, button, input, select, textarea, .ui-dialog, .jsdialog, .notebookbar, .backstage-view { font-family: var(--cool-font); }
 body:not([data-doctype]) .backstage-view { --doc-type: 105, 106, 48; --doc-type-fill: 105, 106, 48; }
 .backstage-header-title { letter-spacing: 0.02em; }
+.backstage-sidebar .th-til { display: flex; gap: 2px; margin: auto 10px 10px 10px; padding: 3px; border-radius: 9px; background: rgba(var(--color-primary-rgb), 0.13); }
+.backstage-sidebar .th-til + .backstage-sidebar-link { margin-top: 0; }
+.backstage-sidebar .th-til button { flex: 1 1 0; min-width: 0; height: auto; margin: 0; border: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--color-main-text) !important; font: 500 12.5px/1 var(--cool-font); padding: 8px 2px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+.backstage-sidebar .th-til button:hover { background: rgba(var(--color-primary-rgb), 0.16) !important; }
+.backstage-sidebar .th-til button.faol { background: var(--color-primary) !important; color: var(--color-primary-text) !important; cursor: default; }
+.backstage-sidebar .th-til-izoh { margin: 0 12px 10px 12px; font: 400 12px/1.35 var(--cool-font); color: var(--color-main-text); opacity: .75; }
 #modal-dialog-onboarding-tour .ui-dialog-title, #modal-dialog-onboarding-tour-next .ui-dialog-title { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
 '''
 p = os.path.join(COOL, 'branding.css'); t = rd(p)
 if 'THE HISOBCHI Office uslubi' not in t: wr(p, t + USLUB); plus('uslub bloki')
 
-# ---------- 4. Matnlar: nom va havolalar ----------
 def tekisla(t):   # satr ichidagi "\"+yangi qator davomlarini birlashtirish (ma'nosi o'zgarmaydi)
     return re.sub(r'(?<!\\)((?:\\\\)*)\\\r?\n', r'\1', t)
+
+# ---------- 3z. Tillar: o'zbekcha lug'at qo'shiladi, til dastur ichidan tanlanadi (o'zbekcha / ruscha) ----------
+# Lug'at kalitlari asl inglizcha matn; shu sabab bu bo'lim nom almashtirishdan (4) OLDIN bajariladi.
+p = os.path.join(COOL, 'bundle.js'); t = tekisla(rd(p))
+if 'thTil' not in t:
+    L = json.load(open(os.path.join(HERE, 'til', 'uz.json'), encoding='utf-8'))
+    js = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+    a = 'var onlylang=window.LANG,'
+    if t.count(a) != 1: raise SystemExit('XATO: til tanlash joyi topilmadi')
+    t = t.replace(a, 'window.thTil=function(){try{var v=localStorage.getItem("thTil");if(v==="ru"||v==="uz")return v}catch(e){}return"uz"};var onlylang=window.thTil(),')
+    m = re.findall(r'onlylang==\s*"ar"\?\(', t)
+    if len(m) != 1: raise SystemExit('XATO: lug\'atlar zanjiri topilmadi')
+    t = t.replace(m[0], 'onlylang=="uz"?(window.LOCALIZATIONS=' + js(L['ui']) + ',window.LOCALIZATIONS_HELP=' + js(L['help']) + '):' + m[0])
+    wr(p, t); plus("o'zbekcha lug'at", len(L['ui']) - 1)
+
+# ---------- 4. Matnlar: nom va havolalar ----------
 MATN = [
     ('Collabora Online Development Edition (unbranded)', NOM), ('Collabora Online Development Edition', NOM),
     ('Collabora Office Online', NOM), ('Collabora Online', NOM), ('Collabora Office', NOM),
@@ -157,11 +178,39 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 		var lk = document.getElementById('lokit-version');
 		if (!lk || document.getElementById('lokit-extra')) { setTimeout(haqida, 500); return; }
 		var div = document.createElement('div'); div.id = 'lokit-extra'; div.style.marginInlineEnd = 'auto';
-		div.textContent = 'Ochiq kodli Collabora Online va LibreOffice texnologiyasi asosida';
+		div.textContent = (window.thTil && window.thTil() === 'ru') ? 'На основе открытых технологий Collabora Online и LibreOffice' : 'Ochiq kodli Collabora Online va LibreOffice texnologiyasi asosida';
 		lk.parentNode.parentNode.insertBefore(div, lk.parentNode);
 		setTimeout(haqida, 500);
 	}
-	window.addEventListener('load', function () { logo(); haqida(); });
+	// til tanlash: O'zbekcha / Русский (Fayl sahifasining chap ustuni pastida)
+	function til() {
+		var sb = document.querySelector('.backstage-sidebar');
+		if (sb && !sb.querySelector('.th-til')) {
+			var joriy = window.thTil ? window.thTil() : 'uz';
+			var d = document.createElement('div'); d.className = 'th-til'; d.setAttribute('role', 'group');
+			d.setAttribute('aria-label', joriy === 'ru' ? 'Язык' : 'Til');
+			[['uz', 'O\u2018zbekcha'], ['ru', 'Русский']].forEach(function (x) {
+				var b = document.createElement('button'); b.type = 'button'; b.textContent = x[1]; b.lang = x[0];
+				if (x[0] === joriy) { b.className = 'faol'; b.setAttribute('aria-pressed', 'true'); }
+				b.addEventListener('click', function (e) {
+					e.stopPropagation();
+					if (x[0] === joriy) return;
+					try { localStorage.setItem('thTil', x[0]); } catch (er) {}
+					var bosh = !!document.querySelector('.is-starter-mode');
+					if (bosh) { location.reload(); return; }
+					d.querySelectorAll('button').forEach(function (q) { q.classList.toggle('faol', q === b); });
+					var iz = sb.querySelector('.th-til-izoh');
+					if (!iz) { iz = document.createElement('div'); iz.className = 'th-til-izoh'; d.parentNode.insertBefore(iz, d.nextSibling); }
+					iz.textContent = x[0] === 'ru' ? 'Язык изменится при следующем открытии программы.' : 'Til dastur keyingi safar ochilganda o\u2018zgaradi.';
+				});
+				d.appendChild(b);
+			});
+			var hv = sb.querySelector('.backstage-sidebar-link');
+			if (hv) sb.insertBefore(d, hv); else sb.appendChild(d);
+		}
+		setTimeout(til, 600);
+	}
+	window.addEventListener('load', function () { logo(); haqida(); til(); });
 })();
 '''
 wr(os.path.join(COOL, 'branding.js'), BJS); plus('branding.js')
