@@ -140,7 +140,7 @@ jobs:
           "$MSB" -restore -nologo -m -p:Configuration=Release -p:Platform=x64 windows/coda/CODA.sln > /c/tools/msbuild.log 2>&1 || { grep -i -E "error" /c/tools/msbuild.log | head -60; tail -40 /c/tools/msbuild.log; exit 1; }
           tail -15 /c/tools/msbuild.log
           ls windows/coda/x64/Release/program | head -40
-          cd windows/coda/x64/Release && 7z a -mx=5 /c/tools/THE-HISOBCHI-Office-sinov.7z program > /c/tools/7z.log && ls -la /c/tools/THE-HISOBCHI-Office-sinov.7z
+          cd windows/coda/x64/Release && ls -la && du -sh . && 7z a -mx=5 /c/tools/THE-HISOBCHI-Office-sinov.7z . '-xr!*.pdb' '-xr!*.ilk' '-xr!*.lib' '-xr!*.exp' '-xr!*.obj' '-xr!*.iobj' '-xr!*.ipdb' '-xr!*.tlog' > /c/tools/7z.log && ls -la /c/tools/THE-HISOBCHI-Office-sinov.7z
 
       - name: Ilova arxivi
         if: steps.ilova.outcome == 'success'
