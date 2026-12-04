@@ -99,6 +99,12 @@ body:not([data-doctype]) .backstage-view { --doc-type: 105, 106, 48; --doc-type-
 .backstage-sidebar .th-til button { flex: 1 1 0; min-width: 0; height: auto; margin: 0; border: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--color-main-text) !important; font: 500 12.5px/1 var(--cool-font); padding: 8px 2px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
 .backstage-sidebar .th-til button:hover { background: rgba(var(--color-primary-rgb), 0.16) !important; }
 .backstage-sidebar .th-til button.faol { background: var(--color-primary) !important; color: var(--color-primary-text) !important; cursor: default; }
+.th-yangi { position: fixed; inset-inline-end: 18px; bottom: 18px; z-index: 100000; width: 320px; max-width: calc(100vw - 36px); box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: var(--color-main-background, #fff); color: var(--color-main-text); border: 1px solid rgba(var(--color-primary-rgb), 0.35); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18); font: 400 13.5px/1.45 var(--cool-font); }
+.th-yangi b { display: block; font-weight: 600; font-size: 14.5px; }
+.th-yangi p { margin: 6px 0 0 0; }
+.th-yangi .th-yangi-t { display: flex; gap: 8px; margin-top: 14px; }
+.th-yangi button { height: auto; margin: 0; padding: 9px 16px; border-radius: 8px; border: 1px solid rgba(var(--color-primary-rgb), 0.45) !important; background: transparent !important; color: var(--color-main-text) !important; font: 500 13px/1 var(--cool-font); cursor: pointer; box-shadow: none !important; }
+.th-yangi button.asosiy { background: var(--color-primary) !important; border-color: var(--color-primary) !important; color: var(--color-primary-text) !important; }
 .backstage-sidebar .th-til-izoh { margin: 0 12px 10px 12px; font: 400 12px/1.35 var(--cool-font); color: var(--color-main-text); opacity: .75; }
 #modal-dialog-onboarding-tour .ui-dialog-title, #modal-dialog-onboarding-tour-next .ui-dialog-title { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
 '''
@@ -210,10 +216,53 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 		}
 		setTimeout(til, 600);
 	}
-	window.addEventListener('load', function () { logo(); haqida(); til(); });
+	// yangilanish: yangi versiya chiqqan bo'lsa, o'ng pastda kichik oyna ko'rsatiladi
+	var TH_V = '@@THV@@';
+	function katta(a, b) {
+		var x = String(a).split('.'), y = String(b).split('.');
+		for (var i = 0; i < 3; i++) { var p = parseInt(x[i] || '0', 10) || 0, q = parseInt(y[i] || '0', 10) || 0; if (p !== q) return p > q; }
+		return false;
+	}
+	function thYangiOyna(v) {
+		if (document.querySelector('.th-yangi')) return;
+		var ru = window.thTil && window.thTil() === 'ru';
+		var d = document.createElement('div'); d.className = 'th-yangi'; d.setAttribute('role', 'status');
+		var h = document.createElement('b'); h.textContent = (ru ? 'Вышла новая версия: ' : 'Yangi versiya çiqdi: ') + v;
+		var m = document.createElement('p'); m.textContent = ru ? 'Перед обновлением сохраните открытые документы.' : 'Yangilaşdan oldin oçiq hujjatlaringizni saqlang.';
+		var q = document.createElement('div'); q.className = 'th-yangi-t';
+		var b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'asosiy'; b1.textContent = ru ? 'Обновить' : 'Yangilaş';
+		var b2 = document.createElement('button'); b2.type = 'button'; b2.textContent = ru ? 'Позже' : 'Keyinroq';
+		b1.addEventListener('click', function () {
+			try { window.postMobileMessage('THYANGILA'); } catch (e) {}
+			m.textContent = ru ? 'Загружается… Через несколько минут установщик откроется сам, программа перезапустится.' : 'Yuklanmoqda… Bir neça daqiqadan söng örnatuvçi özi oçiladi, dastur qayta işga tuşadi.';
+			q.parentNode.removeChild(q);
+		});
+		b2.addEventListener('click', function () {
+			try { localStorage.setItem('thYangiKeyin', v + '|' + Date.now()); } catch (e) {}
+			d.parentNode.removeChild(d);
+		});
+		q.appendChild(b1); q.appendChild(b2); d.appendChild(h); d.appendChild(m); d.appendChild(q); document.body.appendChild(d);
+	}
+	function thYangi() {
+		if (!katta(TH_V, '0.0.0') || !window.fetch) return;
+		try {
+			var k = (localStorage.getItem('thYangiKeyin') || '').split('|');
+			if (k.length === 2 && Date.now() - parseInt(k[1], 10) < 20 * 3600 * 1000) return;   // "Keyinroq" bosilgan: bir sutkacha qayta so'ralmaydi
+		} catch (e) {}
+		fetch('https://api.github.com/repos/thehisobchi/office/releases/latest', { cache: 'no-store' })
+			.then(function (r) { return r.ok ? r.json() : null; })
+			.then(function (j) {
+				if (!j || !j.tag_name) return;
+				var v = String(j.tag_name).replace('v', '');
+				if (katta(v, TH_V)) thYangiOyna(v);
+			}).catch(function () {});
+	}
+	window.addEventListener('load', function () { logo(); haqida(); til(); setTimeout(thYangi, 4000); });
 })();
 '''
-wr(os.path.join(COOL, 'branding.js'), BJS); plus('branding.js')
+TH_VER = ('1.0.' + os.environ['GITHUB_RUN_NUMBER']) if os.environ.get('GITHUB_RUN_NUMBER', '').isdigit() else '0.0.0'
+BJS = BJS.replace('@@THV@@', TH_VER)
+wr(os.path.join(COOL, 'branding.js'), BJS); plus('branding.js'); plus('versiya ' + TH_VER)
 
 # ---------- 6. Hisobot ----------
 qoldi = {}

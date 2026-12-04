@@ -4,7 +4,47 @@
 import re, sys
 p = sys.argv[1]
 t = open(p, encoding='utf-8').read()
-if 'thResolveArg' in t: print('yorliq: allaqachon qo\'shilgan'); sys.exit(0)
+
+# ---------- Yangilanish: dastur ichidagi "Yangilash" tugmasi yangi o'rnatuvchini yuklab, ishga tushiradi ----------
+# Manzil kod ichida qat'iy yozilgan: sahifadan kelgan xabar faqat "boshla" degan buyruq, manzilni o'zgartira olmaydi.
+YANGILA = r"""
+#include <urlmon.h>
+#pragma comment(lib, "urlmon.lib")
+// THE HISOBCHI: yangi o'rnatuvchini vaqtinchalik papkaga yuklab, ishga tushiradi; yuklab bo'lmasa brauzerda ochadi.
+static void thYangila()
+{
+    static std::atomic<bool> ishda{ false };
+    if (ishda.exchange(true))
+        return;
+    std::thread([]() {
+        const std::wstring manzil = L"https://github.com/thehisobchi/office/releases/latest/download/THE-HISOBCHI-Office.exe";
+        const std::wstring yangisi = manzil + L"?t=" + std::to_wstring(GetTickCount64());
+        wchar_t tmp[MAX_PATH + 1] = { 0 };
+        std::wstring fayl;
+        if (GetTempPathW(MAX_PATH, tmp) > 0)
+            fayl = std::wstring(tmp) + L"THE-HISOBCHI-Office-yangi.exe";
+        if (!fayl.empty() && URLDownloadToFileW(nullptr, yangisi.c_str(), fayl.c_str(), 0, nullptr) == S_OK)
+            ShellExecuteW(nullptr, L"open", fayl.c_str(), L"/SILENT /CLOSEAPPLICATIONS /NOCANCEL", nullptr, SW_SHOWNORMAL);
+        else
+            ShellExecuteW(nullptr, L"open", manzil.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+        ishda = false;
+    }).detach();
+}
+"""
+def yangila_qosh():
+    global t
+    if 'thYangila' in t: print('yangila: allaqachon qo\'shilgan'); return
+    a = '#include "windows.hpp"\n'
+    if t.count(a) != 1: sys.exit('XATO (yangila): windows.hpp qatori %d marta topildi' % t.count(a))
+    t = t.replace(a, a + YANGILA, 1)
+    b = 'else if (s == L"LICENSE")'
+    if t.count(b) != 1: sys.exit('XATO (yangila): LICENSE xabari joyi %d marta topildi' % t.count(b))
+    t = t.replace(b, 'else if (s == L"THYANGILA")\n        {\n            thYangila();\n        }\n        ' + b, 1)
+    print('yangila: THYANGILA xabari qo\'shildi')
+yangila_qosh()
+if 'thResolveArg' in t:
+    open(p, 'w', encoding='utf-8', newline='').write(t)
+    print('yorliq: allaqachon qo\'shilgan'); sys.exit(0)
 
 YORDAMCHI = r'''// THE HISOBCHI: "--new=writer|calc|impress" -> yangi bo'sh hujjat nusxasining yo'li; boshqa parametr -> o'zi.
 static std::wstring thResolveArg(const wchar_t* arg)

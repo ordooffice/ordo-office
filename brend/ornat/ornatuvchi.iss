@@ -79,3 +79,5 @@ Root: HKCU; Subkey: "Software\Classes\THOffice.Slides\shell\open\command"; Value
 
 [Run]
 Filename: "{app}\{#Exe}"; Description: "{#Nom}"; Flags: nowait postinstall skipifsilent
+; Yangilanish (jim rejim) tugagach dastur o'zi qayta ochiladi
+Filename: "{app}\{#Exe}"; Flags: nowait; Check: WizardSilent
