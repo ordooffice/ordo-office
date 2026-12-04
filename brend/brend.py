@@ -132,6 +132,12 @@ for r, d, fs in os.walk(COOL):
         t2, n = matn(t)
         if n: wr(p, t2); plus('matn', n)
 
+# ---------- 4a. Mavjud fayl darhol tahrirlash rejimida ochiladi (asl holatda har fayl 'faqat ko'rish'da ochilardi) ----------
+p = os.path.join(COOL, 'bundle.js'); t = rd(p)
+t2, c = re.subn(r'coolParams\.get\("startreadonly"\)\s*===\s*"true"', 'coolParams.get("startreadonly")==="hech-qachon"', t)
+if c != 1 and 'hech-qachon' not in t: raise SystemExit('XATO: startreadonly joyi topilmadi (%d)' % c)
+if c: wr(p, t2); plus('tahrirlash rejimi', c)
+
 # ---------- 5. branding.js: nom, sayt, tanishtiruv oynasini o'chirish ----------
 BJS = '''/* THE HISOBCHI Office */
 var brandProductName = 'THE HISOBCHI Office';
