@@ -135,11 +135,21 @@ jobs:
           tail -15 /c/tools/online-configure.log
           ./engine/solenv/bin/run-msys2 make -C browser > /c/tools/browser.log 2>&1 || { tail -80 /c/tools/browser.log; exit 1; }
           tail -10 /c/tools/browser.log
+          # Brend: THE HISOBCHI Office belgisi va fayl ma'lumotlari (dastur faylining o'zi uchun)
+          git clone -q --depth 1 https://github.com/thehisobchi/office /c/tools/repo
+          cp /c/tools/repo/brend/CODA.ico windows/coda/CODA/CODA.ico
+          cp /c/tools/repo/brend/Assets/*.png windows/coda/Assets/
+          sed -i 's/Collabora Productivity Ltd\./THE HISOBCHI/; s/Copyright the Collabora Office contributors/THE HISOBCHI. Based on Collabora Online and LibreOffice (MPL-2.0)/' windows/coda/CODA/CODA.rc
+          sed -i 's/Collabora Office ODF IFilter/THE HISOBCHI Office ODF IFilter/; s/the Collabora Online server/the server/; s/runs a version of Collabora Online that/runs a server version that/' windows/coda/CODA/CODA.cpp
+          echo '== manbada qolgan Collabora yozuvlari =='; grep -rn -i 'collabora' windows/coda/CODA/CODA.rc windows/coda/CODA/CODA.cpp windows/coda/CODA/CrashReport.cpp | grep -v '^\S*:[0-9]*:\s*\(//\|\*\|/\*\)' | cut -c1-230 | head -40 || true
           MSB=$("/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe" -latest -find 'MSBuild/**/Bin/MSBuild.exe' | head -1)
           echo "MSBuild: $MSB"
           "$MSB" -restore -nologo -m -p:Configuration=Release -p:Platform=x64 windows/coda/CODA.sln > /c/tools/msbuild.log 2>&1 || { grep -i -E "error" /c/tools/msbuild.log | head -60; tail -40 /c/tools/msbuild.log; exit 1; }
           tail -15 /c/tools/msbuild.log
           ls windows/coda/x64/Release/program | head -40
+          # Brend: brauzer qismi (nom, logotip, rang, shrift)
+          PYTHONIOENCODING=utf-8 python /c/tools/repo/brend/brend.py 'C:/ordo/windows/coda/x64/Release/cool' > /c/tools/brend.log 2>&1 || { tail -30 /c/tools/brend.log; exit 1; }
+          cat /c/tools/brend.log
           cd windows/coda/x64/Release && ls -la && du -sh . && 7z a -mx=5 /c/tools/THE-HISOBCHI-Office-sinov.7z . '-xr!*.pdb' '-xr!*.ilk' '-xr!*.lib' '-xr!*.exp' '-xr!*.obj' '-xr!*.iobj' '-xr!*.ipdb' '-xr!*.tlog' > /c/tools/7z.log && ls -la /c/tools/THE-HISOBCHI-Office-sinov.7z
 
       - name: Ilova arxivi
@@ -164,5 +174,6 @@ jobs:
             C:\tools\online-configure.log
             C:\tools\browser.log
             C:\tools\msbuild.log
+            C:\tools\brend.log
             C:\ordo\engine\config.log
           if-no-files-found: ignore
