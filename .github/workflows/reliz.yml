@@ -1,0 +1,33 @@
+name: 5-reliz (ornatuvchini ochiq chiqarish)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "manba yig'ish raqami (run id)"
+        required: true
+        default: "47432685797"
+      versiya:
+        description: "versiya"
+        required: true
+        default: "1.0.16"
+permissions:
+  contents: write
+  actions: read
+jobs:
+  reliz:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.run_id }}
+      VERSIYA: ${{ inputs.versiya }}
+      OMBOR: ${{ github.repository }}
+    steps:
+      - name: Artefaktni olish
+        run: |
+          gh run download "$RUN_ID" -R "$OMBOR" -n THE-HISOBCHI-Office-ornatuvchi -D chiq
+          ls -l chiq
+          mv chiq/*.exe THE-HISOBCHI-Office.exe
+          sha256sum THE-HISOBCHI-Office.exe
+      - name: Reliz yaratish
+        run: |
+          gh release create "v$VERSIYA" THE-HISOBCHI-Office.exe -R "$OMBOR" --target main --latest --title "THE HISOBCHI Office $VERSIYA" --notes "THE HISOBCHI Office $VERSIYA: THDocs, THSheets, THSlides. Windows 10/11 (64-bit). Ornatish: THE-HISOBCHI-Office.exe faylini yuklab oling va ishga tushiring."
