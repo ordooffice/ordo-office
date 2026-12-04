@@ -141,6 +141,10 @@ jobs:
           cp /c/tools/repo/brend/Assets/*.png windows/coda/Assets/
           sed -i 's/Collabora Productivity Ltd\./THE HISOBCHI/; s/Copyright the Collabora Office contributors/THE HISOBCHI. Based on Collabora Online and LibreOffice (MPL-2.0)/' windows/coda/CODA/CODA.rc
           sed -i 's/Collabora Office ODF IFilter/THE HISOBCHI Office ODF IFilter/; s/the Collabora Online server/the server/; s/runs a version of Collabora Online that/runs a server version that/' windows/coda/CODA/CODA.cpp
+          # Nosozlik hisoboti begona serverga yuborilmaydi (manzil bo'sh = yuborish o'chiq)
+          sed -i 's|#define CODA_CRASHREPORT_URL L"https://support.collaboraoffice.com/crashreport/submit/"|#define CODA_CRASHREPORT_URL L""|; s/CollaboraOffice-CrashReporter/THEHISOBCHIOffice-CrashReporter/' windows/coda/CODA/CrashReport.cpp
+          grep -n 'define CODA_CRASHREPORT_URL' windows/coda/CODA/CrashReport.cpp
+          grep -q 'define CODA_CRASHREPORT_URL L""' windows/coda/CODA/CrashReport.cpp || { echo 'XATO: nosozlik hisoboti manzili ochirilmadi'; exit 1; }
           echo '== manbada qolgan Collabora yozuvlari =='; grep -rn -i 'collabora' windows/coda/CODA/CODA.rc windows/coda/CODA/CODA.cpp windows/coda/CODA/CrashReport.cpp | grep -v '^\S*:[0-9]*:\s*\(//\|\*\|/\*\)' | cut -c1-230 | head -40 || true
           MSB=$("/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe" -latest -find 'MSBuild/**/Bin/MSBuild.exe' | head -1)
           echo "MSBuild: $MSB"
