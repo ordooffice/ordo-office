@@ -116,6 +116,8 @@ def matn(t):
         if c: t = t.replace(a, b); n += c
     t, c = re.subn('Collabora[ \u00a0](?:Online|Office)', NOM, t); n += c
     t, c = re.subn(r'https://github\.com/CollaboraOnline/online/issues', SAYT, t); n += c
+    # bulut xizmatlari ro'yxati begona serverdan yuklanmaydi
+    t, c = re.subn(r'https://col\.la/codacloudproviders', 'https://thehisobchi.invalid/', t); n += c
     def u(x):
         nonlocal n
         if any(s in x.group(0) for s in SAQLA): return x.group(0)
