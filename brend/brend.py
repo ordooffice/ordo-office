@@ -178,7 +178,7 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 		var lk = document.getElementById('lokit-version');
 		if (!lk || document.getElementById('lokit-extra')) { setTimeout(haqida, 500); return; }
 		var div = document.createElement('div'); div.id = 'lokit-extra'; div.style.marginInlineEnd = 'auto';
-		div.textContent = (window.thTil && window.thTil() === 'ru') ? 'На основе открытых технологий Collabora Online и LibreOffice' : 'Ochiq kodli Collabora Online va LibreOffice texnologiyasi asosida';
+		div.textContent = (window.thTil && window.thTil() === 'ru') ? 'На основе открытых технологий Collabora Online и LibreOffice' : 'O\u00e7iq kodli Collabora Online va LibreOffice texnologiyasi asosida';
 		lk.parentNode.parentNode.insertBefore(div, lk.parentNode);
 		setTimeout(haqida, 500);
 	}
@@ -189,7 +189,7 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 			var joriy = window.thTil ? window.thTil() : 'uz';
 			var d = document.createElement('div'); d.className = 'th-til'; d.setAttribute('role', 'group');
 			d.setAttribute('aria-label', joriy === 'ru' ? 'Язык' : 'Til');
-			[['uz', 'O\u2018zbekcha'], ['ru', 'Русский']].forEach(function (x) {
+			[['uz', 'Özbekça'], ['ru', 'Русский']].forEach(function (x) {
 				var b = document.createElement('button'); b.type = 'button'; b.textContent = x[1]; b.lang = x[0];
 				if (x[0] === joriy) { b.className = 'faol'; b.setAttribute('aria-pressed', 'true'); }
 				b.addEventListener('click', function (e) {
@@ -201,7 +201,7 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 					d.querySelectorAll('button').forEach(function (q) { q.classList.toggle('faol', q === b); });
 					var iz = sb.querySelector('.th-til-izoh');
 					if (!iz) { iz = document.createElement('div'); iz.className = 'th-til-izoh'; d.parentNode.insertBefore(iz, d.nextSibling); }
-					iz.textContent = x[0] === 'ru' ? 'Язык изменится при следующем открытии программы.' : 'Til dastur keyingi safar ochilganda o\u2018zgaradi.';
+					iz.textContent = x[0] === 'ru' ? 'Язык изменится при следующем открытии программы.' : 'Til dastur keyingi safar oçilganda özgaradi.';
 				});
 				d.appendChild(b);
 			});
