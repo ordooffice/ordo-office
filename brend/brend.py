@@ -94,7 +94,9 @@ USLUB = r'''
 body, button, input, select, textarea, .ui-dialog, .jsdialog, .notebookbar, .backstage-view { font-family: var(--cool-font); }
 body:not([data-doctype]) .backstage-view { --doc-type: 105, 106, 48; --doc-type-fill: 105, 106, 48; }
 .backstage-header-title { letter-spacing: 0.02em; }
-.backstage-sidebar .th-til { display: flex; gap: 2px; margin: auto 10px 10px 10px; padding: 3px; border-radius: 9px; background: rgba(var(--color-primary-rgb), 0.13); }
+.backstage-sidebar .backstage-sidebar-tabs { flex: 1 0 auto; margin-bottom: 14px; }
+.backstage-sidebar .backstage-sidebar-link { flex: 0 0 auto; }
+.backstage-sidebar .th-til { display: flex; flex: 0 0 auto; gap: 2px; margin: 0 10px 10px 10px; padding: 3px; border-radius: 9px; background: rgba(var(--color-primary-rgb), 0.13); }
 .backstage-sidebar .th-til + .backstage-sidebar-link { margin-top: 0; }
 .backstage-sidebar .th-til button { flex: 1 1 0; min-width: 0; height: auto; margin: 0; border: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--color-main-text) !important; font: 500 12.5px/1 var(--cool-font); padding: 8px 2px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
 .backstage-sidebar .th-til button:hover { background: rgba(var(--color-primary-rgb), 0.16) !important; }
@@ -257,7 +259,26 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 				if (katta(v, TH_V)) thYangiOyna(v);
 			}).catch(function () {});
 	}
-	window.addEventListener('load', function () { logo(); haqida(); til(); setTimeout(thYangi, 4000); });
+	// "Dastur haqida": o'z versiyamiz ko'rsatiladi (ichki texnik belgi yashiriladi), litsenziya havolasi tanlangan tilda
+	function haqida2() {
+		var v = document.getElementById('coolwsd-version');
+		if (v && !v.getAttribute('data-th')) {
+			v.setAttribute('data-th', '1');
+			var birinchi = true;
+			for (var i = 0; i < v.childNodes.length; i++) {
+				var n = v.childNodes[i];
+				if (n.nodeType === 3) { if (birinchi) { if (katta(TH_V, '0.0.0')) n.data = TH_V; birinchi = false; } else n.data = ''; }
+				else if (n.style) n.style.display = 'none';
+			}
+		}
+		var l = document.querySelector('#license-information a');
+		if (l && !l.getAttribute('data-th')) {
+			l.setAttribute('data-th', '1');
+			l.textContent = (window.thTil && window.thTil() === 'ru') ? 'Сведения о лицензии' : 'Litsenziya ma\u02bclumoti';
+		}
+		setTimeout(haqida2, 400);
+	}
+	window.addEventListener('load', function () { logo(); haqida(); haqida2(); til(); setTimeout(thYangi, 4000); });
 })();
 '''
 TH_VER = ('1.0.' + os.environ['GITHUB_RUN_NUMBER']) if os.environ.get('GITHUB_RUN_NUMBER', '').isdigit() else '0.0.0'
